@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dinith Wijeratne — electrical engineering student, builder, and researcher.">
+    <title>Dinith Wijeratne | Engineering Portfolio</title>
+
+    <style>
+        :root {
+            --page: #fafaf8;
+            --paper: #ffffff;
+            --ink: #222522;
+            --muted: #727770;
+            --green: #4d614d;
+            --green-dark: #344638;
+            --green-pale: #eef1eb;
+            --lavender: #afa6cc;
+            --line: #e2e5de;
+            --shadow: 0 20px 56px rgba(29, 38, 30, 0.09);
+            --page-gutter: clamp(24px, 4.5vw, 88px);
+            --nav-height: 88px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--nav-height) + 20px);
+        }
+
+        body {
+            margin: 0;
+            background: var(--page);
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 18px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .site-header {
+            position: relative;
+            z-index: 10;
+            min-height: var(--nav-height);
+            border-bottom: 1px solid var(--line);
+            background: rgba(250, 250, 248, 0.96);
+        }
+
+        .nav-inner {
+            width: 100%;
+            min-height: var(--nav-height);
+            margin: 0;
+            padding: 14px var(--page-gutter);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 36px;
+        }
+
+        .wordmark {
+            flex: 0 0 auto;
+            color: var(--ink);
+            font-size: 20px;
+            font-weight: 750;
+            letter-spacing: 0.025em;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: clamp(18px, 2vw, 34px);
+        }
+
+        .nav-links a {
+            color: #555a54;
+            font-size: 14px;
+            font-weight: 650;
+            letter-spacing: 0.045em;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: color 160ms ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            color: var(--green);
+        }
+
+        .nav-links a.external::after {
+            content: " ↗";
+            font-size: 15px;
+        }
+
+        .hero {
+            width: 100%;
+            min-height: calc(100svh - var(--nav-height));
+            margin: 0;
+            padding: clamp(64px, 8vh, 112px) var(--page-gutter);
+            display: grid;
+            grid-template-columns: minmax(420px, 0.95fr) minmax(0, 1.05fr);
+            align-items: center;
+            gap: clamp(48px, 6vw, 112px);
+        }
+
+        .hero-photo-wrap {
+            width: 100%;
+            max-width: 700px;
+            justify-self: center;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            border: 1px solid rgba(43, 55, 44, 0.08);
+            border-radius: 12px;
+            background: #e8e8df;
+            box-shadow: 0 16px 42px rgba(31, 39, 31, 0.12);
+        }
+
+        .hero-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 29%;
+        }
+
+        .hero-copy {
+            width: 100%;
+            max-width: 900px;
+            padding-bottom: 4px;
+        }
+
+        .hero-copy h1 {
+            margin: 0 0 16px;
+            color: #202320;
+            font-size: clamp(3.5rem, 5.6vw, 6.6rem);
+            font-weight: 750;
+            letter-spacing: -0.067em;
+            line-height: 0.99;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            margin: 0 0 30px;
+            color: var(--muted);
+            font-size: clamp(1.2rem, 1.6vw, 1.55rem);
+            line-height: 1.4;
+        }
+
+        .hero-description {
+            max-width: 850px;
+            margin: 0 0 36px;
+            color: #3e433e;
+            font-size: clamp(1.15rem, 1.4vw, 1.4rem);
+            line-height: 1.75;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .action-link {
+            min-height: 56px;
+            padding: 13px 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 1px solid #d9dcd5;
+            border-radius: 8px;
+            background: transparent;
+            color: #343934;
+            font-size: 16px;
+            font-weight: 650;
+            text-decoration: none;
+            transition: background 170ms ease, border-color 170ms ease, transform 170ms ease;
+        }
+
+        .action-link:hover {
+            transform: translateY(-2px);
+            border-color: #b9c1b5;
+            background: #f1f3ef;
+        }
+
+        .action-link.primary {
+            border-color: #222722;
+            background: #222722;
+            color: #fff;
+        }
+
+        .action-link.primary:hover {
+            border-color: var(--green-dark);
+            background: var(--green-dark);
+        }
+
+        .action-link span {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        .projects-section {
+            width: 100%;
+            padding: clamp(78px, 8vw, 132px) 0 clamp(90px, 9vw, 150px);
+            border-top: 1px solid var(--line);
+            background: #f2f3ef;
+        }
+
+        .projects-inner {
+            width: 100%;
+            margin: 0;
+            padding: 0 var(--page-gutter);
+        }
+
+        .section-heading {
+            margin-bottom: clamp(34px, 4vw, 58px);
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 32px;
+        }
+
+        .eyebrow {
+            margin: 0 0 12px;
+            color: var(--green);
+            font-size: 14px;
+            font-weight: 750;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            color: var(--ink);
+            font-size: clamp(2.8rem, 4.2vw, 4.8rem);
+            font-weight: 700;
+            letter-spacing: -0.06em;
+            line-height: 1.05;
+        }
+
+        .section-note {
+            max-width: 440px;
+            margin: 0 0 5px;
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.65;
+            text-align: right;
+        }
+
+        .project-carousel {
+            display: grid;
+            grid-template-columns: minmax(340px, 0.72fr) minmax(0, 1.9fr);
+            align-items: start;
+            gap: clamp(28px, 3.2vw, 56px);
+        }
+
+        .project-selector {
+            display: grid;
+            gap: 16px;
+        }
+
+        .project-choice {
+            position: relative;
+            width: 100%;
+            min-height: 154px;
+            padding: 26px 24px;
+            display: grid;
+            grid-template-columns: 44px minmax(0, 1fr) 24px;
+            align-items: start;
+            gap: 16px;
+            border: 1px solid #e0e3dc;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.68);
+            color: var(--ink);
+            text-align: left;
+            cursor: pointer;
+            transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+        }
+
+        .project-choice:hover,
+        .project-choice:focus-visible {
+            transform: translateY(-2px);
+            border-color: #b9c5b5;
+            background: #fff;
+        }
+
+        .project-choice.is-active {
+            border-color: #aab8a5;
+            background: #fff;
+            box-shadow: 0 7px 24px rgba(41, 56, 42, 0.08);
+        }
+
+        .project-choice.is-active::before {
+            position: absolute;
+            top: 18px;
+            bottom: 18px;
+            left: -1px;
+            width: 4px;
+            border-radius: 0 4px 4px 0;
+            background: var(--green);
+            content: "";
+        }
+
+        .choice-number {
+            padding-top: 3px;
+            color: #8b9388;
+            font-size: 14px;
+            font-weight: 750;
+            letter-spacing: 0.04em;
+        }
+
+        .choice-copy {
+            min-width: 0;
+        }
+
+        .choice-title {
+            display: block;
+            margin-bottom: 10px;
+            color: #303630;
+            font-size: clamp(1.15rem, 1.35vw, 1.35rem);
+            font-weight: 750;
+            line-height: 1.35;
+        }
+
+        .choice-type {
+            display: block;
+            color: #7a8178;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .choice-arrow {
+            padding-top: 1px;
+            color: #9aa195;
+            font-size: 23px;
+            transition: color 180ms ease, transform 180ms ease;
+        }
+
+        .project-choice.is-active .choice-arrow {
+            color: var(--green);
+            transform: translateX(4px);
+        }
+
+        .project-stage {
+            position: sticky;
+            top: 28px;
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid #e2e5de;
+            border-radius: 12px;
+            background: var(--paper);
+            box-shadow: var(--shadow);
+        }
+
+        .stage-image-wrap {
+            position: relative;
+            min-height: clamp(420px, 42vw, 720px);
+            overflow: hidden;
+            aspect-ratio: 16 / 8.5;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(175, 166, 204, 0.30), transparent 30%),
+                linear-gradient(135deg, #536451, #26382b 72%);
+        }
+
+        .stage-image-wrap::after {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(18, 26, 19, 0.19), transparent 48%);
+            content: "";
+            pointer-events: none;
+        }
+
+        .stage-image {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            inset: 0;
+            object-fit: cover;
+            opacity: 1;
+            transition: opacity 180ms ease, transform 500ms ease;
+        }
+
+        .project-stage.is-changing .stage-image {
+            opacity: 0.35;
+            transform: scale(1.015);
+        }
+
+        .image-fallback {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 17px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .image-fallback[hidden] {
+            display: none;
+        }
+
+        .stage-body {
+            padding: clamp(30px, 3.5vw, 58px);
+        }
+
+        .stage-meta {
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: var(--green);
+            font-size: 14px;
+            font-weight: 750;
+            letter-spacing: 0.075em;
+            text-transform: uppercase;
+        }
+
+        .stage-meta .dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--lavender);
+        }
+
+        .stage-title {
+            margin: 0 0 18px;
+            color: #252a25;
+            font-size: clamp(2.3rem, 3.5vw, 4rem);
+            font-weight: 750;
+            letter-spacing: -0.06em;
+            line-height: 1.08;
+        }
+
+        .stage-description {
+            max-width: 1000px;
+            margin: 0 0 30px;
+            color: #5e655d;
+            font-size: clamp(1.1rem, 1.35vw, 1.35rem);
+            line-height: 1.8;
+        }
+
+        .stage-bottom {
+            padding-top: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            border-top: 1px solid #eceee9;
+        }
+
+        .read-project {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--green-dark);
+            font-size: 17px;
+            font-weight: 750;
+            text-decoration: none;
+        }
+
+        .read-project:hover {
+            text-decoration: underline;
+            text-underline-offset: 5px;
+        }
+
+        .carousel-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .carousel-count {
+            min-width: 58px;
+            margin-right: 7px;
+            color: #858c82;
+            font-size: 14px;
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+        }
+
+        .carousel-arrow {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #e1e4dd;
+            border-radius: 50%;
+            background: #fff;
+            color: var(--green-dark);
+            font-size: 20px;
+            cursor: pointer;
+            transition: background 160ms ease, border-color 160ms ease;
+        }
+
+        .carousel-arrow:hover {
+            border-color: #bdc8b8;
+            background: var(--green-pale);
+        }
+
+        .carousel-arrow:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .site-footer {
+            padding: 28px var(--page-gutter) 34px;
+            border-top: 1px solid var(--line);
+            color: #858b82;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .site-footer p {
+            margin: 0;
+        }
+
+        :focus-visible {
+            outline: 3px solid rgba(82, 101, 78, 0.45);
+            outline-offset: 4px;
+        }
+
+        @media (max-width: 1100px) {
+            .hero {
+                min-height: auto;
+                grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.1fr);
+                gap: 42px;
+            }
+
+            .hero-copy h1 {
+                font-size: clamp(3.1rem, 5.4vw, 5rem);
+            }
+
+            .project-carousel {
+                grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.5fr);
+                gap: 24px;
+            }
+
+            .project-choice {
+                min-height: 132px;
+                padding: 21px 18px;
+                grid-template-columns: 34px minmax(0, 1fr) 20px;
+                gap: 12px;
+            }
+
+            .stage-image-wrap {
+                min-height: 360px;
+            }
+        }
+
+        @media (max-width: 820px) {
+            :root {
+                --page-gutter: 26px;
+                --nav-height: auto;
+            }
+
+            .nav-inner {
+                min-height: 0;
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 13px;
+                padding-top: 22px;
+                padding-bottom: 20px;
+            }
+
+            .wordmark {
+                font-size: 19px;
+            }
+
+            .nav-links {
+                justify-content: flex-start;
+                gap: 18px 24px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .hero {
+                min-height: auto;
+                padding-top: 58px;
+                padding-bottom: 76px;
+                grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.15fr);
+                gap: 30px;
+            }
+
+            .hero-photo-wrap {
+                aspect-ratio: 0.88 / 1;
+            }
+
+            .hero-copy h1 {
+                font-size: clamp(2.7rem, 6.2vw, 4.2rem);
+            }
+
+            .hero-subtitle {
+                margin-bottom: 18px;
+                font-size: 18px;
+            }
+
+            .hero-description {
+                margin-bottom: 24px;
+                font-size: 17px;
+            }
+
+            .action-link {
+                min-height: 48px;
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+
+            .projects-section {
+                padding-top: 76px;
+                padding-bottom: 88px;
+            }
+
+            .section-heading h2 {
+                font-size: clamp(2.6rem, 6vw, 3.8rem);
+            }
+
+            .section-note {
+                max-width: 340px;
+                font-size: 15px;
+            }
+
+            .project-carousel {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .project-selector {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .project-choice {
+                min-height: 125px;
+                padding: 17px 14px;
+                grid-template-columns: 1fr auto;
+                gap: 7px;
+            }
+
+            .choice-number {
+                grid-column: 1 / -1;
+            }
+
+            .choice-title {
+                font-size: 16px;
+            }
+
+            .choice-type {
+                font-size: 13px;
+            }
+
+            .choice-arrow {
+                align-self: end;
+            }
+
+            .project-stage {
+                position: relative;
+                top: auto;
+            }
+
+            .stage-image-wrap {
+                min-height: 390px;
+                aspect-ratio: 16 / 9;
+            }
+        }
+
+        @media (max-width: 560px) {
+            :root {
+                --page-gutter: 19px;
+            }
+
+            body {
+                font-size: 16px;
+            }
+
+            .nav-links {
+                gap: 12px 17px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .hero {
+                padding-top: 36px;
+                padding-bottom: 58px;
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .hero-photo-wrap {
+                width: min(100%, 430px);
+                aspect-ratio: 1 / 1;
+                justify-self: start;
+            }
+
+            .hero-copy h1 {
+                font-size: clamp(2.8rem, 12vw, 4.2rem);
+            }
+
+            .hero-subtitle {
+                font-size: 17px;
+            }
+
+            .hero-description {
+                font-size: 17px;
+            }
+
+            .hero-actions {
+                gap: 9px;
+            }
+
+            .action-link {
+                min-height: 46px;
+                padding: 10px 14px;
+                font-size: 13px;
+            }
+
+            .projects-section {
+                padding-top: 58px;
+                padding-bottom: 68px;
+            }
+
+            .section-heading {
+                margin-bottom: 25px;
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .section-heading h2 {
+                font-size: 2.55rem;
+            }
+
+            .section-note {
+                text-align: left;
+            }
+
+            .project-selector {
+                grid-template-columns: 1fr;
+                gap: 9px;
+            }
+
+            .project-choice {
+                min-height: 92px;
+                padding: 15px 16px;
+                grid-template-columns: 34px minmax(0, 1fr) 20px;
+                align-items: center;
+                gap: 11px;
+            }
+
+            .choice-number {
+                grid-column: auto;
+            }
+
+            .choice-title {
+                margin-bottom: 4px;
+                font-size: 16px;
+            }
+
+            .choice-type {
+                font-size: 13px;
+            }
+
+            .stage-image-wrap {
+                min-height: 230px;
+                aspect-ratio: 4 / 3;
+            }
+
+            .stage-body {
+                padding: 24px 19px;
+            }
+
+            .stage-meta {
+                font-size: 11px;
+            }
+
+            .stage-title {
+                font-size: 2rem;
+            }
+
+            .stage-description {
+                font-size: 16px;
+            }
+
+            .stage-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .read-project {
+                font-size: 15px;
+            }
+
+            .site-footer {
+                font-size: 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+    <header class="site-header">
+        <div class="nav-inner">
+            <a class="wordmark" href="#top">DINITH WIJERATNE</a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a class="external" href="CV2026.pdf" target="_blank" rel="noopener noreferrer">View CV (PDF)</a>
+                <a class="external" href="https://github.com/dinithwijeratne" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a class="external" href="mailto:dinithwijeratne@gmail.com">Email</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="about" aria-labelledby="hero-title">
+            <div class="hero-photo-wrap">
+                <img class="hero-photo" src="images/profile.JPEG" alt="Dinith Wijeratne standing outdoors in a suit">
+            </div>
+
+            <div class="hero-copy">
+                <h1 id="hero-title">Dinith Wijeratne</h1>
+                <p class="hero-subtitle">Electrical Engineering Student at UAH</p>
+                <p class="hero-description">
+                    I am an electrical engineering student interested in robotics,
+                    autonomous systems, and embedded systems.
+                </p>
+                <div class="hero-actions">
+                    <a class="action-link primary" href="CV2026.pdf" target="_blank" rel="noopener noreferrer">
+                        View CV (PDF) <span aria-hidden="true"></span>
+                    </a>
+                    <a class="action-link" href="https://github.com/dinithwijeratne" target="_blank" rel="noopener noreferrer">
+                        GitHub <span aria-hidden="true"></span>
+                    </a>
+                    <a class="action-link" href="mailto:dinithwijeratne@gmail.com">
+                        Email <span aria-hidden="true"></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects-section" id="projects" aria-labelledby="projects-title">
+            <div class="projects-inner">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Selected work</p>
+                        <h2 id="projects-title">Engineering projects</h2>
+                    </div>
+                    <p class="section-note">A few things I've built, researched, and learned along the way.</p>
+                </div>
+
+                <div class="project-carousel">
+                    <div class="project-selector" role="group" aria-label="Choose a project">
+                        <button class="project-choice is-active" type="button" data-project="0" aria-pressed="true">
+                            <span class="choice-number">01</span>
+                            <span class="choice-copy">
+                                <span class="choice-title">GardenerX</span>
+                                <span class="choice-type">Autonomous systems · Embedded</span>
+                            </span>
+                            <span class="choice-arrow" aria-hidden="true">→</span>
+                        </button>
+
+                        <button class="project-choice" type="button" data-project="1" aria-pressed="false">
+                            <span class="choice-number">02</span>
+                            <span class="choice-copy">
+                                <span class="choice-title">Fluid Model Simulations</span>
+                                <span class="choice-type">Research · Machine learning</span>
+                            </span>
+                            <span class="choice-arrow" aria-hidden="true">→</span>
+                        </button>
+
+                        <button class="project-choice" type="button" data-project="2" aria-pressed="false">
+                            <span class="choice-number">03</span>
+                            <span class="choice-copy">
+                                <span class="choice-title">Smart Audio Player</span>
+                                <span class="choice-type">Electronics · Personal build</span>
+                            </span>
+                            <span class="choice-arrow" aria-hidden="true">→</span>
+                        </button>
+                    </div>
+
+                    <article class="project-stage" id="project-stage" aria-live="polite" aria-atomic="true">
+                        <div class="stage-image-wrap">
+                            <div class="image-fallback" id="image-fallback" hidden>Project photograph</div>
+                            <img class="stage-image" id="stage-image" src="images/gx-cover.png" alt="GardenerX autonomous lawnmower project">
+                        </div>
+
+                        <div class="stage-body">
+                            <div class="stage-meta">
+                                <span id="stage-category">Autonomous systems</span>
+                                <span class="dot" aria-hidden="true"></span>
+                                <span id="stage-kind">Personal project</span>
+                            </div>
+                            <h3 class="stage-title" id="stage-title">GardenerX: Autonomous Lawn Care</h3>
+                            <p class="stage-description" id="stage-description">
+                                An autonomous electric lawnmower prototype built to make routine lawn care more accessible. The project brings together a custom mobile platform, embedded control, GNSS waypoint navigation, and safety systems.
+                            </p>
+                            <div class="stage-bottom">
+                                <a class="read-project" id="stage-link" href="projects/auto-lawnmower/">
+                                    Explore project <span aria-hidden="true">↗</span>
+                                </a>
+                                <div class="carousel-controls" aria-label="Project navigation">
+                                    <span class="carousel-count" id="carousel-count">01 / 03</span>
+                                    <button class="carousel-arrow" id="previous-project" type="button" aria-label="Previous project">←</button>
+                                    <button class="carousel-arrow" id="next-project" type="button" aria-label="Next project">→</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Dinith Kavish Wijeratne</p>
+    </footer>
+
+    <script>
+        const projects = [
+            {
+                title: "GardenerX: Autonomous Lawn Care",
+                category: "Autonomous systems",
+                kind: "Personal project",
+                description: "An autonomous electric lawnmower prototype built to make routine lawn care more accessible. The project brings together a custom mobile platform, embedded control, GNSS waypoint navigation, and safety systems.",
+                image: "images/gx-cover.png",
+                imageAlt: "GardenerX autonomous lawnmower prototype",
+                link: "projects/auto-lawnmower/"
+            },
+            {
+                title: "Fluid Model Simulations",
+                category: "Computational research",
+                kind: "University of Memphis",
+                description: "Research work involving machine-learning algorithms and simulation scripts for fluid models. I developed a reproducible workflow for background removal in LCC videos of blending flows.",
+                image: "images/fluid-model-cover.jpg",
+                imageAlt: "Fluid model simulation research",
+                link: "projects/CFD-intern/"
+            },
+            {
+                title: "Smart Audio Player",
+                category: "Electronics and embedded systems",
+                kind: "Personal project",
+                description: "A low-cost audio player built for my temple to replace a broken chanting player, with a strict $50 budget. The project focused on making a practical device from readily available components.",
+                image: "images/smart-audio-cover.jpg",
+                imageAlt: "Custom-built smart audio player",
+                link: "projects/smart-music-player/"
+            }
+        ];
+
+        const choices = Array.from(document.querySelectorAll(".project-choice"));
+        const stage = document.getElementById("project-stage");
+        const stageImage = document.getElementById("stage-image");
+        const imageFallback = document.getElementById("image-fallback");
+        const stageCategory = document.getElementById("stage-category");
+        const stageKind = document.getElementById("stage-kind");
+        const stageTitle = document.getElementById("stage-title");
+        const stageDescription = document.getElementById("stage-description");
+        const stageLink = document.getElementById("stage-link");
+        const carouselCount = document.getElementById("carousel-count");
+        const previousButton = document.getElementById("previous-project");
+        const nextButton = document.getElementById("next-project");
+
+        let activeProject = 0;
+        let transitionTimer;
+
+        function showProject(index) {
+            const nextIndex = (index + projects.length) % projects.length;
+            const project = projects[nextIndex];
+
+            if (nextIndex === activeProject && stageTitle.textContent === project.title) {
+                return;
+            }
+
+            activeProject = nextIndex;
+            choices.forEach((choice, choiceIndex) => {
+                const isActive = choiceIndex === activeProject;
+                choice.classList.toggle("is-active", isActive);
+                choice.setAttribute("aria-pressed", String(isActive));
+            });
+
+            stage.classList.add("is-changing");
+            window.clearTimeout(transitionTimer);
+            transitionTimer = window.setTimeout(() => {
+                stageCategory.textContent = project.category;
+                stageKind.textContent = project.kind;
+                stageTitle.textContent = project.title;
+                stageDescription.textContent = project.description;
+                stageLink.href = project.link;
+                carouselCount.textContent = `${String(nextIndex + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`;
+
+                imageFallback.hidden = true;
+                stageImage.alt = project.imageAlt;
+                stageImage.onload = () => {
+                    imageFallback.hidden = true;
+                };
+                stageImage.onerror = () => {
+                    imageFallback.textContent = project.title;
+                    imageFallback.hidden = false;
+                };
+                stageImage.src = project.image;
+
+                stage.classList.remove("is-changing");
+            }, 130);
+        }
+
+        choices.forEach((choice, index) => {
+            choice.addEventListener("pointerenter", () => showProject(index));
+            choice.addEventListener("focus", () => showProject(index));
+            choice.addEventListener("click", () => showProject(index));
+        });
+
+        previousButton.addEventListener("click", () => showProject(activeProject - 1));
+        nextButton.addEventListener("click", () => showProject(activeProject + 1));
+
+        stageImage.addEventListener("error", () => {
+            imageFallback.textContent = projects[activeProject].title;
+            imageFallback.hidden = false;
+        });
+    </script>
+</body>
+</html>

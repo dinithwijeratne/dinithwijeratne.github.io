@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An engineering project by Dinith Wijeratne.">
+    <title>Project Title | Dinith Wijeratne</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0 20px;
+            background: #ffffff;
+            color: #171717;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 18px;
+            line-height: 1.65;
+        }
+
+        a {
+            color: #0000ee;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            overflow-wrap: anywhere;
+        }
+
+        a:visited {
+            color: #551a8b;
+        }
+
+        a:hover {
+            text-decoration-thickness: 2px;
+        }
+
+        .page-header,
+        main,
+        .page-footer {
+            width: 100%;
+            max-width: 760px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 22px 0;
+            border-bottom: 1px solid #e5e5e5;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+        }
+
+        .name {
+            color: #171717;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back-link {
+            color: #555555;
+            text-decoration: none;
+        }
+
+        .back-link:visited {
+            color: #555555;
+        }
+
+        .back-link:hover {
+            color: #171717;
+            text-decoration: underline;
+        }
+
+        main {
+            padding: 42px 0 56px;
+        }
+
+        .article-heading {
+            margin-bottom: 28px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #171717;
+            line-height: 1.3;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: clamp(2rem, 5vw, 2.7rem);
+            font-weight: 700;
+            letter-spacing: -0.035em;
+        }
+
+        .intro {
+            max-width: 680px;
+            margin: 0 0 14px;
+            color: #444444;
+            font-size: 1.12em;
+            line-height: 1.5;
+        }
+
+        .details {
+            margin: 0;
+            color: #777777;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 13px;
+        }
+
+        figure {
+            margin: 30px 0;
+        }
+
+        .hero-image,
+        .article-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid #e3e3e3;
+            background: #f5f5f5;
+        }
+
+        .hero-image {
+            max-height: 480px;
+            object-fit: cover;
+        }
+
+        figcaption {
+            margin-top: 7px;
+            color: #707070;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        .article-content p {
+            margin: 0 0 20px;
+        }
+
+        .article-content h2 {
+            margin: 38px 0 12px;
+            font-size: 1.4em;
+            letter-spacing: -0.02em;
+        }
+
+        .article-content h3 {
+            margin: 26px 0 9px;
+            font-size: 1.08em;
+        }
+
+        .article-content ul,
+        .article-content ol {
+            margin: 0 0 22px;
+            padding-left: 25px;
+        }
+
+        .article-content li {
+            margin-bottom: 6px;
+        }
+
+        .image-pair {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin: 28px 0;
+        }
+
+        .image-pair figure {
+            margin: 0;
+        }
+
+        .image-pair img {
+            display: block;
+            width: 100%;
+            height: 230px;
+            border: 1px solid #e3e3e3;
+            background: #f5f5f5;
+            object-fit: cover;
+        }
+
+        .note {
+            margin: 26px 0;
+            padding: 12px 17px;
+            border-left: 3px solid #cccccc;
+            background: #f7f7f7;
+            color: #444444;
+        }
+
+        .note p:last-child {
+            margin-bottom: 0;
+        }
+
+        pre {
+            overflow-x: auto;
+            margin: 22px 0;
+            padding: 15px 17px;
+            border: 1px solid #e5e5e5;
+            background: #f7f7f7;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        code {
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+            font-size: 0.88em;
+        }
+
+        .article-end {
+            margin-top: 42px;
+            padding-top: 18px;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .article-end p {
+            margin: 0 0 9px;
+            font-size: 16px;
+        }
+
+        .page-footer {
+            padding: 17px 0 26px;
+            border-top: 1px solid #e5e5e5;
+            color: #777777;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 0 15px;
+                font-size: 16px;
+                line-height: 1.6;
+            }
+
+            .page-header {
+                padding: 18px 0;
+                font-size: 13px;
+            }
+
+            main {
+                padding: 32px 0 42px;
+            }
+
+            .intro {
+                font-size: 1.05em;
+            }
+
+            .image-pair {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .image-pair img {
+                height: auto;
+                max-height: 360px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="page-header">
+        <a class="name" href="../../">Dinith Wijeratne</a>
+        <a class="back-link" href="../../#projects">&larr; Back to projects</a>
+    </header>
+
+    <main>
+        <header class="article-heading">
+            <!-- Update the title, introduction, and project details for each project. -->
+            <h1>GardenerX Autoonomous Lanwmower</h1>
+            <p class="intro">
+                An PPP-RTK locationzating lawnmower with a simple feedback waypoint control loop to actructue mow lawns
+                with no startup costs. 
+            </p>
+            <p class="details">Dinith Wijeratne &nbsp;|&nbsp; dinithwijeratne@gmail.com&nbsp;|&nbsp; July 2023-Decemeber 2025</p>
+        </header>
+
+        <!-- Main project photo. Replace the image path and caption. -->
+        <figure>
+            <img
+                class="hero-image"
+                src="images/project-hero.jpg"
+                alt="Describe the main project photograph"
+            >
+            <figcaption>Project overview. Add a sentence explaining what is shown.</figcaption>
+        </figure>
+
+        <article class="article-content">
+            <p>
+                Start with a little background. Explain why you decided to work on this
+                project and what you wanted to learn or accomplish. Keep the writing
+                personal and direct; it does not need to sound like a formal report.
+            </p>
+
+            <h2>What I wanted to build</h2>
+            <p>
+                Describe the original idea and the main requirements. Mention any limits
+                that shaped the design, such as cost, size, power, available components,
+                or time.
+            </p>
+            <ul>
+                <li>First design goal or requirement.</li>
+                <li>Second design goal or requirement.</li>
+                <li>Third design goal or requirement.</li>
+            </ul>
+
+            <h2>Design</h2>
+            <p>
+                Give the reader an overview of how the project works. You can include a
+                system diagram, circuit, CAD model, or annotated photo here.
+            </p>
+
+            <figure>
+                <img
+                    class="article-image"
+                    src="images/system-design.jpg"
+                    alt="System diagram, circuit, or design image"
+                    loading="lazy"
+                >
+                <figcaption>System design. Briefly explain the important parts of this image.</figcaption>
+            </figure>
+
+            <h2>Building it</h2>
+            <p>
+                Walk through the parts of the build that are worth showing. Explain the
+                decisions you made and why. Include details that another student or
+                engineer would find useful.
+            </p>
+
+            <figure>
+                <img
+                    class="article-image"
+                    src="images/build-process.jpg"
+                    alt="A photograph from the project build process"
+                    loading="lazy"
+                >
+                <figcaption>Building and assembling the first version.</figcaption>
+            </figure>
+
+            <h2>Testing and results</h2>
+            <p>
+                Show how you tested the project. Include measurements or specific results
+                when you have them, and be clear about the conditions under which you
+                tested it.
+            </p>
+
+            <div class="image-pair">
+                <figure>
+                    <img src="images/test-one.jpg" alt="First project test" loading="lazy">
+                    <figcaption>First test setup.</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/test-two.jpg" alt="Second project test" loading="lazy">
+                    <figcaption>Another test or the final result.</figcaption>
+                </figure>
+            </div>
+
+            <h2>What I learned</h2>
+            <p>
+                Write about what worked, what did not, and what took longer than expected.
+                The most useful project write-ups are honest about mistakes and explain
+                how you solved them.
+            </p>
+
+            <aside class="note">
+                <p><strong>A note on the design</strong></p>
+                <p>
+                    Use this small callout for an important detail, limitation, or design
+                    decision that you want readers to notice.
+                </p>
+            </aside>
+
+            <h2>What's next</h2>
+            <p>
+                End with what you would improve or explore in another version. You can
+                also mention what you are currently working on.
+            </p>
+        </article>
+
+        <footer class="article-end">
+            <p><strong>More about this project</strong></p>
+            <p>
+                <a href="https://github.com/your-username/your-repository">Source code</a>
+                &nbsp;|&nbsp;
+                <a href="../../files/project-documentation.pdf">Documentation</a>
+            </p>
+            <p><a href="../../#projects">&larr; Back to projects</a></p>
+        </footer>
+    </main>
+
+    <footer class="page-footer">
+        &copy; 2026 Dinith Kavish Wijeratne.
+    </footer>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dinith Wijeratne | Engineering Portfolio</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 30px 50px;
+            background-color: #ffffff;
+            color: #000000;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        h2 {
+            margin-top: 30px;
+            margin-bottom: 10px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 1.4em;
+        }
+
+        a {
+            color: #0000ee;
+            text-decoration: underline;
+            overflow-wrap: anywhere;
+        }
+
+        a:visited {
+            color: #551a8b;
+        }
+
+        .page-layout {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .main-content {
+            flex: 12;
+            min-width: 0;
+        }
+
+        .right-column {
+            flex: 7;
+            min-width: 350px;
+            max-width: 750px;
+        }
+
+        .right-column img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid #000000;
+        }
+
+        footer {
+            margin-top: 30px;
+        }
+
+        /* Engineering Journal cards */
+        .post-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Keep one full-width card per row. */
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .post-card {
+            position: relative;
+            display: block;
+            min-height: 310px;
+            overflow: hidden;
+            isolation: isolate;
+            border-radius: 14px;
+            background: #1c1c1c;
+            color: #ffffff;
+            text-decoration: none;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
+        }
+
+        .post-card__image {
+            position: absolute;
+            z-index: -2;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .post-card:hover .post-card__image {
+            transform: scale(1.06);
+        }
+
+        /* Dark gradient keeps the title readable over the image. */
+        .post-card::after {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(0, 0, 0, 0.88) 0%,
+                rgba(0, 0, 0, 0.35) 55%,
+                rgba(0, 0, 0, 0.05) 100%
+            );
+            content: "";
+            transition: background 0.3s ease;
+        }
+
+        .post-card:hover::after,
+        .post-card:focus-visible::after {
+            background: rgba(0, 0, 0, 0.76);
+        }
+
+        .post-card__content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 24px;
+            color: #ffffff;
+        }
+
+        .post-card h3 {
+            margin: 0;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 1.2em;
+            line-height: 1.3;
+        }
+
+        .post-card__details {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(10px);
+            transition:
+                max-height 0.35s ease,
+                opacity 0.25s ease,
+                transform 0.3s ease;
+        }
+
+        .post-card:hover .post-card__details,
+        .post-card:focus-visible .post-card__details {
+            max-height: 200px;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .post-card__details p {
+            margin: 12px 0;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.88em;
+            line-height: 1.5;
+        }
+
+        .post-card__read-more {
+            display: inline-block;
+            padding-bottom: 3px;
+            border-bottom: 1px solid #ffffff;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+
+        .post-card:focus-visible {
+            outline: 3px solid #2463eb;
+            outline-offset: 4px;
+        }
+
+        /* Touchscreens do not have hover, so show the description by default. */
+        @media (hover: none) {
+            .post-card::after {
+                background: rgba(0, 0, 0, 0.68);
+            }
+
+            .post-card__details {
+                max-height: 200px;
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Tablet and smaller screens */
+        @media (max-width: 1000px) {
+            body {
+                margin: 24px 20px;
+                font-size: 17px;
+            }
+
+            .page-layout {
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            .main-content {
+                flex: none;
+                max-width: 100%;
+            }
+
+            .right-column {
+                flex: none;
+                width: 100%;
+                min-width: 0;
+                max-width: 600px;
+            }
+        }
+
+        /* Mobile screens */
+        @media (max-width: 600px) {
+            body {
+                margin: 16px 14px;
+                font-size: 16px;
+                line-height: 1.55;
+            }
+
+            h1 {
+                font-size: 1.6em;
+            }
+
+            h2 {
+                margin-top: 22px;
+                font-size: 1.2em;
+            }
+
+            .page-layout {
+                gap: 20px;
+            }
+
+            .post-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .post-card {
+                min-height: 290px;
+            }
+        }
+
+        /* Respect reduced-motion preferences. */
+        @media (prefers-reduced-motion: reduce) {
+            .post-card,
+            .post-card__image,
+            .post-card::after,
+            .post-card__details {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-layout">
+        <main class="main-content">
+            <header>
+                <h1 style="font-family: Arial, sans-serif; margin-bottom: 5px;">
+                    Dinith Wijeratne
+                </h1>
+                <h2
+                    style="
+                        margin-top: 0;
+                        color: #555555;
+                        font-family: Arial, sans-serif;
+                        font-size: 16px;
+                        font-weight: normal;
+                    "
+                >
+                    Freshman at UAH Electrical Engineering
+                </h2>
+                <p>
+                    <a href="mailto:dinithwijeratne@gmail.com">Email</a> |
+                    <a
+                        href="https://github.com/dinithwijeratne"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        GitHub
+                    </a>
+                </p>
+            </header>
+
+            <section id="about">
+                <h2>About</h2>
+                <p>
+                    I am a passionate electrical engineering student curious about
+                    robotics, autonomous systems, and embedded systems.
+                </p>
+            </section>
+
+            <section id="projects">
+                <h2>Engineering Projects</h2>
+                <p>
+                    A collection of engineering projects, research, and technical
+                    explorations.
+                </p>
+
+                <div class="post-grid">
+                    <!-- GardenerX -->
+                    <a class="post-card" href="projects/auto-lawnmower/">
+                        <img
+                            class="post-card__image"
+                            src="images/gx-cover.png"
+                            alt="GardenerX autonomous lawnmower"
+                        >
+
+                        <div class="post-card__content">
+                            <h3>GardenerX: Autonomous Lawn Care</h3>
+                            <div class="post-card__details">
+                                <p>
+                                    An autonomous electric lawnmower designed to make
+                                    lawn care more affordable through embedded systems,
+                                    autonomous navigation, and precision GNSS technology.
+                                </p>
+                                <span class="post-card__read-more">Read more →</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Fluid Model Research -->
+                    <a class="post-card" href="projects/CFD-intern/">
+                        <img
+                            class="post-card__image"
+                            src="images/fluid-model-cover.jpg"
+                            alt="Fluid model simulation research"
+                        >
+
+                        <div class="post-card__content">
+                            <h3>Fluid Model Simulations</h3>
+                            <div class="post-card__details">
+                                <p>
+                                    Research at the University of Memphis involving
+                                    machine learning algorithms and simulation workflows
+                                    for background removal in LCC videos of blending flows.
+                                </p>
+                                <span class="post-card__read-more">Read more →</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Smart Audio Player -->
+                    <a class="post-card" href="projects/smart-music-player/">
+                        <img
+                            class="post-card__image"
+                            src="images/smart-audio-cover.jpg"
+                            alt="Custom-built smart audio player"
+                        >
+
+                        <div class="post-card__content">
+                            <h3>Smart Audio Player</h3>
+                            <div class="post-card__details">
+                                <p>
+                                    Designed and built a low-cost audio player for my
+                                    temple, replacing a broken chanting player while
+                                    staying within a $50 budget.
+                                </p>
+                                <span class="post-card__read-more">Read more →</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <aside class="right-column">
+            <img src="images/profile.JPEG" alt="Dinith Wijeratne">
+        </aside>
+    </div>
+
+    <footer>
+        <hr size="1" noshade>
+        <p>
+            <small>
+                &copy; 2026 Dinith Kavish Wijeratne. All rights reserved.
+            </small>
+        </p>
+    </footer>
+</body>
+</html>

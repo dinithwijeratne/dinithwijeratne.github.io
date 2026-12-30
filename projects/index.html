@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="Every engineering project by Dinith Wijeratne." name="description"/>
+  <title>All Projects | Dinith Wijeratne</title>
+  <link href="../css/site.css" rel="stylesheet"/>
+  <style>
+   .all-projects {
+       min-height: calc(100svh - 170px);
+       border-top: 0;
+   }
+
+   .all-projects > * {
+       max-width: 1100px;
+       margin-inline: auto;
+   }
+
+   .back-link {
+       margin-bottom: 28px;
+       display: block;
+   }
+
+   .section-heading h1 {
+       margin: 0;
+       font-size: clamp(2.4rem, 4.2vw, 4.8rem);
+       letter-spacing: -0.055em;
+       line-height: 1.05;
+   }
+
+   .project-list {
+       padding: 0;
+       list-style: none;
+   }
+
+   .project-list li {
+       padding: 32px 0;
+       display: grid;
+       grid-template-columns: 56px minmax(0, 1fr);
+       border-top: 1px solid #d9ddd4;
+   }
+
+   .project-list li:last-child { border-bottom: 1px solid #d9ddd4; }
+
+   .project-num {
+       padding-top: 7px;
+       color: #6e746c;
+       font-size: 14px;
+       font-weight: 700;
+       font-variant-numeric: tabular-nums;
+   }
+
+   .project-list h2 {
+       margin: 0 0 8px;
+       font-size: clamp(1.35rem, 2vw, 1.8rem);
+       letter-spacing: -0.03em;
+       line-height: 1.25;
+   }
+
+   .project-meta {
+       margin: 0 0 12px;
+       color: var(--green);
+       font-size: 15px;
+       font-weight: 700;
+   }
+
+   .project-description {
+       max-width: 800px;
+       margin: 0;
+       color: #5e655d;
+   }
+
+   .project-list .read-project {
+       margin-top: 14px;
+       display: inline-block;
+   }
+
+   @media (max-width: 560px) {
+       .project-list li {
+           padding: 26px 0;
+           grid-template-columns: 38px minmax(0, 1fr);
+       }
+
+       .project-num { padding-top: 4px; }
+   }
+  </style>
+ </head>
+ <body>
+  <header class="site-header">
+   <a class="wordmark" href="../">DINITH WIJERATNE</a>
+   <nav aria-label="Main navigation" class="nav-links">
+    <a href="../#about">About</a>
+    <a href="../#projects">Projects</a>
+    <a href="../docs/CV2026.pdf" rel="noopener noreferrer" target="_blank">View CV (PDF)</a>
+    <a href="https://github.com/dinithwijeratne" rel="noopener noreferrer" target="_blank">GitHub</a>
+    <a href="mailto:dinithwijeratne@gmail.com">Email</a>
+   </nav>
+  </header>
+  <main class="projects-section all-projects">
+   <div><a class="read-project back-link" href="../#projects">← Back to featured projects</a></div>
+   <div class="section-heading">
+    <h1>All projects</h1>
+   </div>
+   <ol class="project-list" id="project-list" role="list"></ol>
+   <noscript>Please enable JavaScript to see the project list.</noscript>
+  </main>
+  <footer class="site-footer">
+   <p>© 2026 Dinith Kavish Wijeratne</p>
+  </footer>
+  <script src="projects.js"></script>
+  <script>
+   function element(tag, className, text) {
+       const node = document.createElement(tag);
+       if (className) node.className = className;
+       if (text) node.textContent = text;
+       return node;
+   }
+
+   document.getElementById("project-list").append(...PROJECTS.map((project, i) => {
+       const item = element("li");
+       const body = element("div");
+       body.append(
+           element("h2", "", project.title),
+           element("p", "project-meta", `${project.category} · ${project.kind}`),
+           element("p", "project-description", project.description)
+       );
+       if (project.link) {
+           const link = element("a", "read-project", "Explore project ↗");
+           link.href = `../${project.link}`;
+           link.setAttribute("aria-label", `Explore ${project.title}`);
+           body.append(link);
+       }
+       const number = element("span", "project-num", String(i + 1).padStart(2, "0"));
+       number.setAttribute("aria-hidden", "true");
+       item.append(number, body);
+       return item;
+   }));
+  </script>
+ </body>
+</html>

@@ -126,7 +126,7 @@
            element("p", "project-description", project.description)
        );
        if (project.link) {
-           const link = element("a", "read-project", "Explore project ↗");
+           const link = element("a", "read-project", "Explore project →");
            link.href = `../${project.link}`;
            link.setAttribute("aria-label", `Explore ${project.title}`);
            body.append(link);

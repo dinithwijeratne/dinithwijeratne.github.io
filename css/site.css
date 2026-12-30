@@ -76,8 +76,6 @@ button { font: inherit; }
 
 .nav-links a:hover, .nav-links a:focus-visible { color: var(--green); }
 
-.nav-links a[target]::after, .nav-links a[href^="mailto:"]::after { content: " ↗"; }
-
 .btn {
     min-height: 52px;
     padding: 12px 22px;

@@ -1,0 +1,60 @@
+---
+import { Image } from "astro:assets";
+import profile from "../assets/profile.jpg";
+import { site } from "../data/site";
+
+const button =
+  "inline-flex min-h-[52px] items-center rounded-lg border px-[22px] py-3 text-[15px] font-bold transition duration-170 hover:-translate-y-0.5";
+const primary =
+  "border-ink bg-ink text-white hover:border-brand-dark hover:bg-brand-dark";
+const secondary =
+  "border-[#d9dcd5] text-[#343934] hover:border-[#b9c1b5] hover:bg-[#f1f3ef]";
+---
+
+<section
+  id="about"
+  aria-labelledby="hero-title"
+  class="grid items-center gap-7 px-gutter py-[clamp(56px,8vh,112px)] sm:grid-cols-[0.85fr_1.15fr] md:min-h-[calc(100svh-88px)] md:grid-cols-[minmax(300px,0.95fr)_minmax(0,1.05fr)] md:gap-[clamp(32px,6vw,112px)]"
+>
+  <!-- The photo is cropped from 3:2, so it needs about 1.5x the box width. -->
+  <Image
+    src={profile}
+    alt="Dinith Wijeratne standing outdoors in a suit"
+    widths={[640, 960, 1296, 1728]}
+    sizes="(min-width: 1620px) 1050px, (min-width: 561px) 65vw, 645px"
+    loading="eager"
+    fetchpriority="high"
+    class="aspect-square w-full max-w-[430px] justify-self-start rounded-xl border border-[rgb(43_55_44/0.08)] bg-[#e8e8df] object-cover object-[center_29%] shadow-[0_16px_42px_rgb(31_39_31/0.12)] sm:aspect-[0.88] sm:max-w-[700px] sm:justify-self-center md:aspect-square"
+  />
+  <div class="max-w-[900px]">
+    <h1
+      id="hero-title"
+      class="mb-4 text-[clamp(2.8rem,5.6vw,6.6rem)] leading-[0.99] font-bold tracking-[-0.06em] uppercase"
+    >
+      {site.name}
+    </h1>
+    <p class="mb-[26px] text-[clamp(1.1rem,1.6vw,1.55rem)] leading-[1.4] text-muted">
+      Electrical Engineering Student at UAH
+    </p>
+    <p
+      class="mb-8 max-w-[850px] text-[clamp(1.05rem,1.4vw,1.4rem)] leading-[1.75] text-[#3e433e]"
+    >
+      I am an electrical engineering student interested in robotics, autonomous systems, and
+      embedded systems.
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <a href={site.cv} target="_blank" rel="noopener noreferrer" class:list={[button, primary]}>
+        View CV (PDF)
+      </a>
+      <a
+        href={site.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class:list={[button, secondary]}
+      >
+        GitHub
+      </a>
+      <a href={`mailto:${site.email}`} class:list={[button, secondary]}>Email</a>
+    </div>
+  </div>
+</section>

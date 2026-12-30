@@ -1,0 +1,44 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import ProjectCarousel from "../components/ProjectCarousel.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Dinith Wijeratne | Engineering Portfolio"
+  description="Dinith Wijeratne - electrical engineering student, builder, and researcher."
+  bodyClass="bg-page font-sans text-[16px] leading-[1.65] text-ink antialiased sm:text-[18px]"
+>
+  <Header />
+  <main>
+    <Hero />
+    <section
+      id="projects"
+      aria-labelledby="projects-title"
+      class="border-t border-line bg-[#f2f3ef] px-gutter pt-[clamp(56px,7vw,120px)] pb-[clamp(68px,8vw,132px)]"
+    >
+      <div
+        class="mb-[clamp(28px,4vw,58px)] flex flex-col items-start justify-between gap-x-8 gap-y-4 sm:flex-row sm:items-end"
+      >
+        <div>
+          <p class="mb-2.5 text-[13px] font-bold tracking-[0.13em] text-brand uppercase">
+            Selected work
+          </p>
+          <h2
+            id="projects-title"
+            class="text-[clamp(2.4rem,4.2vw,4.8rem)] leading-[1.05] font-bold tracking-[-0.055em]"
+          >
+            Engineering projects
+          </h2>
+        </div>
+        <p class="mb-1 max-w-[420px] text-[16px] text-muted sm:text-right">
+          A few things I've built, researched, and learned along the way.
+        </p>
+      </div>
+      <ProjectCarousel />
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

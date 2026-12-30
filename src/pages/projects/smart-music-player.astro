@@ -1,0 +1,99 @@
+---
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+---
+
+<ProjectLayout
+  pageTitle="Project Title | Dinith Wijeratne"
+  description="An engineering project by Dinith Wijeratne."
+  title="Project Title Goes Here"
+  intro="A short introduction to the project: what you built, what problem it addresses, and what makes it interesting."
+  details={["Personal project", "December 2026"]}
+  sourceUrl="https://github.com/your-username/your-repository"
+  documentationUrl="/files/project-documentation.pdf"
+>
+  <!-- Main project photo. Replace the image path and caption. -->
+  <figure>
+    <img class="hero-image" src="images/project-hero.jpg" alt="Describe the main project photograph" />
+    <figcaption>Project overview. Add a sentence explaining what is shown.</figcaption>
+  </figure>
+
+  <p>
+    Start with a little background. Explain why you decided to work on this
+    project and what you wanted to learn or accomplish. Keep the writing
+    personal and direct; it does not need to sound like a formal report.
+  </p>
+
+  <h2>What I wanted to build</h2>
+  <p>
+    Describe the original idea and the main requirements. Mention any limits
+    that shaped the design, such as cost, size, power, available components,
+    or time.
+  </p>
+  <ul>
+    <li>First design goal or requirement.</li>
+    <li>Second design goal or requirement.</li>
+    <li>Third design goal or requirement.</li>
+  </ul>
+
+  <h2>Design</h2>
+  <p>
+    Give the reader an overview of how the project works. You can include a
+    system diagram, circuit, CAD model, or annotated photo here.
+  </p>
+
+  <figure>
+    <img src="images/system-design.jpg" alt="System diagram, circuit, or design image" loading="lazy" />
+    <figcaption>System design. Briefly explain the important parts of this image.</figcaption>
+  </figure>
+
+  <h2>Building it</h2>
+  <p>
+    Walk through the parts of the build that are worth showing. Explain the
+    decisions you made and why. Include details that another student or
+    engineer would find useful.
+  </p>
+
+  <figure>
+    <img src="images/build-process.jpg" alt="A photograph from the project build process" loading="lazy" />
+    <figcaption>Building and assembling the first version.</figcaption>
+  </figure>
+
+  <h2>Testing and results</h2>
+  <p>
+    Show how you tested the project. Include measurements or specific results
+    when you have them, and be clear about the conditions under which you
+    tested it.
+  </p>
+
+  <div class="image-pair">
+    <figure>
+      <img src="images/test-one.jpg" alt="First project test" loading="lazy" />
+      <figcaption>First test setup.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/test-two.jpg" alt="Second project test" loading="lazy" />
+      <figcaption>Another test or the final result.</figcaption>
+    </figure>
+  </div>
+
+  <h2>What I learned</h2>
+  <p>
+    Write about what worked, what did not, and what took longer than expected.
+    The most useful project write-ups are honest about mistakes and explain
+    how you solved them.
+  </p>
+
+  <aside class="note">
+    <p><strong>A note on the design</strong></p>
+    <p>
+      Use this small callout for an important detail, limitation, or design
+      decision that you want readers to notice.
+    </p>
+  </aside>
+
+  <h2>What's next</h2>
+  <p>
+    End with what you would improve or explore in another version. You can
+    also mention what you are currently working on.
+  </p>
+</ProjectLayout>

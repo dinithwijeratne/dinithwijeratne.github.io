@@ -1,0 +1,26 @@
+---
+import harness from "../../assets/humanoid-harness.jpg";
+import Figure from "../../components/Figure.astro";
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+---
+
+<ProjectLayout
+  pageTitle="Humanoid Training | Dinith Wijeratne"
+  description="A training harness for autonomous reset and safety while a humanoid learns to stand and pick things up."
+  title="Humanoid Training"
+  intro="A training harness for autonomous reset and safety while a humanoid learns to stand and pick things up."
+  details={["Dinith Wijeratne", "dinithwijeratne@gmail.com", "September 2026–Present"]}
+>
+  <p>
+      I helped create a training harness while working as an undergraduate research intern with Dr. Fahimi.
+      The system was designed for autonomous resettability and safety of the robot while it learns to stand
+      and pick things up through live reinforcement learning.
+  </p>
+
+  <Figure
+    src={harness}
+    alt="Humanoid training harness"
+  >
+    The training harness used for autonomous reset and safety during learning.
+  </Figure>
+</ProjectLayout>

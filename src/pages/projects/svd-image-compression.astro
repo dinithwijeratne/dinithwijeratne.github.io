@@ -1,0 +1,21 @@
+---
+import svdFigure from "../../assets/svd-figure.jpg";
+import Figure from "../../components/Figure.astro";
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+---
+
+<ProjectLayout
+  pageTitle="SVD Image Compression | Dinith Wijeratne"
+  description="Compressing images with the singular value decomposition and checking the error against the Eckart-Young bound."
+  title="SVD Image Compression"
+  intro="Compressing images with the singular value decomposition and checking the error against the Eckart-Young bound."
+  details={["Dinith Wijeratne", "dinithwijeratne@gmail.com", "August 2026"]}
+  sourceUrl="https://github.com/dinithwijeratne/imageCompression"
+>
+  <Figure
+    src={svdFigure}
+    alt="Singular value spectrum, relative error versus rank, and an image compressed up to rank 100"
+  >
+    Singular value spectrum, relative error vs. rank overlaid with the Eckart&ndash;Young bound, and the image compressed up to rank 100.
+  </Figure>
+</ProjectLayout>

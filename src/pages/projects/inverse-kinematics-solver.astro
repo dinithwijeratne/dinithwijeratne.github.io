@@ -1,0 +1,30 @@
+---
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+---
+
+<ProjectLayout
+  pageTitle="Inverse Kinematics Solver | Dinith Wijeratne"
+  description="Damped least-squares inverse kinematics solvers for different link configurations, in 2D and 3D."
+  title="Inverse Kinematics Solver"
+  intro="Damped least-squares inverse kinematics solvers for different link configurations, in 2D and 3D."
+  details={["Dinith Wijeratne", "dinithwijeratne@gmail.com", "July 2026"]}
+  sourceUrl="https://github.com/dinithwijeratne/jacobian"
+>
+  <p>
+      I created various versions of a damped least-squares Inverse Kinematics Solver for different links
+      and in both 2D and 3D. I followed this paper:
+      <a href="https://mathweb.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf">Introduction to Inverse
+      Kinematics with Jacobian Transpose, Pseudoinverse and Damped Least Squares methods</a> by Samuel R.
+      Buss.
+  </p>
+
+  <div class="video-embed">
+      <iframe
+          src="https://www.youtube-nocookie.com/embed/FnHSwZqfCoQ"
+          title="Inverse Kinematics Solver demo"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          loading="lazy">
+      </iframe>
+  </div>
+</ProjectLayout>

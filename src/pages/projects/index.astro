@@ -21,11 +21,12 @@ const textLink =
     <h1
       class:list={[
         column,
-        "mb-[clamp(28px,4vw,58px)] text-[clamp(2.4rem,4.2vw,4.8rem)] leading-[1.05] font-bold tracking-[-0.055em]",
+        "mb-3.5 text-[clamp(2.4rem,4.2vw,4.8rem)] leading-[1.05] font-bold tracking-[-0.055em]",
       ]}
     >
       All projects
     </h1>
+    <p class:list={[column, "mb-[clamp(28px,4vw,58px)] text-[15px] text-muted"]}>Most recent to oldest</p>
     <ol role="list" class:list={[column, "my-[1em] border-b border-[#d9ddd4]"]}>
       {
         projects.map((project, i) => (

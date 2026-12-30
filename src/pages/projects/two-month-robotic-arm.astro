@@ -1,0 +1,35 @@
+---
+import schematic from "../../assets/robotic-arm-schematic.jpg";
+import armPhoto from "../../assets/robotic-arm.jpg";
+import Figure from "../../components/Figure.astro";
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+---
+
+<ProjectLayout
+  pageTitle="Two Month Robotic Arm | Dinith Wijeratne"
+  description="A 4-DOF robotic arm controlled by an inverse kinematics solver running in a ROS 2 node."
+  title="Two Month Robotic Arm"
+  intro="A 4-DOF robotic arm controlled by an inverse kinematics solver running in a ROS 2 node."
+  details={["Dinith Wijeratne", "dinithwijeratne@gmail.com", "September–November 2026"]}
+>
+  <p>
+      I used the IK solver with a ROS 2 node to move servos and the base DC motor to control my mechanical
+      team's robot arm. The challenge also required sensor data to be logged into the SD card and various
+      safety features. Our team was the first to pass the flight readiness review across all competition in
+      Two Month.
+  </p>
+
+  <Figure
+    src={schematic}
+    alt="KiCad schematic for the Two Month robotic arm electronics"
+  >
+    Electrical schematic (KiCad): Raspberry Pi Pico, TB6612 DC motor driver, four servos, BNO055 IMU and BMP388 sensors, microSD logging, and the 8.2V to 6V power input.
+  </Figure>
+
+  <Figure
+    src={armPhoto}
+    alt="The assembled Two Month robotic arm and electronics"
+  >
+    The assembled arm and electronics: servo-driven joints, base DC motor, and the control board.
+  </Figure>
+</ProjectLayout>

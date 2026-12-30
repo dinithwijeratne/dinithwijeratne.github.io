@@ -1,0 +1,248 @@
+---
+import run1805Frame0 from "../../assets/fluid-model/run-1805-frame-0.jpg";
+import run1805Frame0GroundTruth from "../../assets/fluid-model/run-1805-frame-0-ground-truth.jpg";
+import run1805Frame3 from "../../assets/fluid-model/run-1805-frame-3.jpg";
+import run1805Frame3Mask from "../../assets/fluid-model/run-1805-frame-3-mask.jpg";
+import run1805Frame3Result from "../../assets/fluid-model/run-1805-frame-3-result.jpg";
+import run1451Frame235 from "../../assets/fluid-model/run-1451-frame-235.jpg";
+import run1451Frame235Output from "../../assets/fluid-model/run-1451-frame-235-output.jpg";
+import run1451Frame235Cleaned from "../../assets/fluid-model/run-1451-frame-235-cleaned.jpg";
+import run1451Frame1160 from "../../assets/fluid-model/run-1451-frame-1160.jpg";
+import run1451Frame1160Output31 from "../../assets/fluid-model/run-1451-frame-1160-output-31.jpg";
+import run1451Frame1160Cleaned31 from "../../assets/fluid-model/run-1451-frame-1160-cleaned-31.jpg";
+import run1451Frame1160Output50 from "../../assets/fluid-model/run-1451-frame-1160-output-50.jpg";
+import run1451Frame1160Cleaned50 from "../../assets/fluid-model/run-1451-frame-1160-cleaned-50.jpg";
+import highSheddingFrame2859 from "../../assets/fluid-model/high-shedding-frame-2859.jpg";
+import highSheddingFrame2859Output from "../../assets/fluid-model/high-shedding-frame-2859-output.jpg";
+import highSheddingFrame2930 from "../../assets/fluid-model/high-shedding-frame-2930.jpg";
+import highSheddingFrame2930Output from "../../assets/fluid-model/high-shedding-frame-2930-output.jpg";
+import run1452Frame733 from "../../assets/fluid-model/run-1452-frame-733.jpg";
+import run1452Frame733Output from "../../assets/fluid-model/run-1452-frame-733-output.jpg";
+import run1452Frame733Cleaned from "../../assets/fluid-model/run-1452-frame-733-cleaned.jpg";
+import run1452Frame963 from "../../assets/fluid-model/run-1452-frame-963.jpg";
+import run1452Frame963Output from "../../assets/fluid-model/run-1452-frame-963-output.jpg";
+import run1452Frame963Cleaned from "../../assets/fluid-model/run-1452-frame-963-cleaned.jpg";
+import run1454Frame1707 from "../../assets/fluid-model/run-1454-frame-1707.jpg";
+import run1454Frame1707Output from "../../assets/fluid-model/run-1454-frame-1707-output.jpg";
+import run1454Frame1707Cleaned from "../../assets/fluid-model/run-1454-frame-1707-cleaned.jpg";
+import ImageRow from "../../components/ImageRow.astro";
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+---
+
+<ProjectLayout
+  pageTitle="Custom Image Removal Model for Cavitation Videos | Dinith Wijeratne"
+  description="Custom-trained background removal for cavitation flow videos, so glare stops corrupting the SVD analysis."
+  title="Custom Image Removal Model for Cavitation Videos"
+  intro="Custom-trained background removal for cavitation flow videos, so glare stops corrupting the SVD analysis."
+  details={["Dinith Wijeratne", "dinithwijeratne@gmail.com", "July 2025"]}
+  documentationUrl="/projects/auto-lawnmower/docs/Method%20for%20Removing%20Background%20in%20LCC%20Videos.pdf"
+>
+  <p>
+      While interning at the University of Memphis for Dr. Foti, the background contained many glares and
+      obstructed our SVD analysis by creating many energy spikes that falsely identify as fluid structures.
+      The main problem was that the light grey cavitation flows blended well with dark grey backgrounds
+      and weren't common in many large image removal training databases, so none of the already made
+      solutions presented reliable results. Therefore, I used various machine learning data training
+      methods to custom train an image removal model to remove the exact backgrounds.
+  </p>
+  <p>
+      The full method I wrote up for the lab is below.
+  </p>
+
+  <h2>Method for Removing Background in LCC Videos</h2>
+
+  <h3>1. Introduction</h3>
+  <p>
+      These instructions outline the method for training and deploying a custom background removal model.
+      It explains handpicking video frames as training data, augmenting the dataset using CloudSegNet,
+      training a segmentation model with U-2-Net, and converting the trained model to ONNX format for usage
+      with the Rembg library.
+  </p>
+
+  <h3>2. Dataset Preparation</h3>
+  <p>
+      Video can be converted into frames using the <code>createFrames.py</code> script. Input and output
+      paths must be manually updated in the script. Picking the frames for training can be random or an
+      iterative increase like one every 100 frames.
+  </p>
+
+  <h4>2A. Ground Truths</h4>
+  <p>
+      After choosing the frames to use, their ground truth counterparts must be manually created. Ground
+      truths are a grayscale 1-layer image that displays to the computer what must be kept rather than
+      left out.
+  </p>
+  <ImageRow
+    columns={2}
+    images={[
+      { src: run1805Frame0, alt: "Frame 0 of Run #1805, original" },
+      { src: run1805Frame0GroundTruth, alt: "Its ground truth: the cloud in white and the background in black" },
+    ]}
+  >
+    Frame 0 of Run #1805 and ground truth
+  </ImageRow>
+
+  <p>
+      To create the ground truths, software such as GIMP can be used. The process is simple and follows
+      importing the frame then creating a transparent layer above the frame. Then the paint tool and fill
+      tool can outline the cloud in white and background in black. Ensure the image color mode is set to
+      greyscale and export as .png with the frame name.
+  </p>
+  <p>
+      Generally, 20&ndash;30 frames works well for most videos, but for better results more frames should
+      be manually made. See results for references for comparable results.
+  </p>
+
+  <h3>3. Data Augmentation using CloudSegNet</h3>
+  <p>
+      Clone the CloudSegNet repo on GitHub. To use the <code>create_aug_day.py</code> script in
+      CloudSegNet, create a Conda environment using the provided <code>env.yaml</code> file. The GitHub
+      has additional information of the CloudSegNet program.
+  </p>
+  <p>
+      Set the <code>NO_OF_IMAGES</code> parameter in <code>create_aug_day.py</code> to match the number
+      of original frames. Input images should follow the naming format:
+  </p>
+  <ul>
+      <li>Images: 0001.jpg, 0002.jpg, ..., 00NN.jpg</li>
+      <li>Ground truth masks: 0001_GT.png, 0002_GT.png, ..., 00NN_GT.png</li>
+  </ul>
+  <p>
+      Running the script generates five augmented variants per image, increasing the dataset size by a
+      factor of five.
+  </p>
+
+  <h3>4. Model Training using U-2-Net</h3>
+  <p>
+      Clone the U-2-Net repo on GitHub. U-2-Net requires a different set of libraries and can be found in
+      the <code>requirements.txt</code>.
+  </p>
+  <p>Prepare the directory structure in the U-2-Net root as follows:</p>
+  <pre is:raw>train_data/
+  DUTS/
+    DUTS_TR/
+      DUTS_TR/
+        im_aug/
+        gt_aug/</pre>
+  <p>
+      Copy the augmented images into <code>im_aug</code> and the corresponding masks into
+      <code>gt_aug</code>. Update the <code>save_frq</code> variable in <code>u2net_train.py</code> to
+      adjust model checkpoint frequency (e.g., 300 for quick testing). Train the model using the standard
+      training script. To quickly test saved models, use <code>u2net_test.py</code> after placing test
+      images in <code>test_data/test_images</code>. If the results seem washed out and nothing removed,
+      check the dataset for miscorrelated images. If the dataset is correlated, then restarting the
+      training script often generates good results without changing the dataset.
+  </p>
+
+  <h3>5. Model Conversion to ONNX</h3>
+  <p>
+      Once training completes, navigate to <code>saved_models/u2net/</code> and rename the desired
+      <code>.pth</code> model file to <code>u2net.pth</code>. Run <code>export.py</code> to convert this
+      model to ONNX format. Ensure the required packages listed in <code>export.py</code> are installed.
+  </p>
+
+  <h3>6. Deployment with Rembg</h3>
+  <h4>6.1 Command-Line Interface</h4>
+  <p>To apply the trained model using the Rembg CLI:</p>
+  <pre is:raw>rembg i -m u2net_custom -x '{"model_path": "~/.u2net/u2net.onnx"}' path/to/input.png path/to/output.png</pre>
+  <p>Running the frames through the model multiple times can help refine segmentation output.</p>
+
+  <h4>6.2 Python</h4>
+  <p>
+      Use <code>removeBackground.py</code> as an example to remove backgrounds of a folder of frames. Use
+      <code>createVideo.py</code> to recompile processed frames into a video. Running the frames through
+      the model multiple times can help refine segmentation output.
+  </p>
+
+  <h3>7. Results</h3>
+  <ImageRow
+    columns={3}
+    images={[
+      { src: run1805Frame3, alt: "Run #1805 frame 3, original" },
+      { src: run1805Frame3Mask, alt: "Run #1805 frame 3, mask" },
+      { src: run1805Frame3Result, alt: "Run #1805 frame 3, background removed" },
+    ]}
+  >
+    Run #1805 frame 3 - Given 50 frames of Run #1805 for 600 iterations
+  </ImageRow>
+
+  <ImageRow
+    columns={3}
+    images={[
+      { src: run1451Frame235, alt: "Run #1451 frame 235, original" },
+      { src: run1451Frame235Output, alt: "Run #1451 frame 235, model output" },
+      { src: run1451Frame235Cleaned, alt: "Run #1451 frame 235, after cleaning" },
+      { src: run1451Frame1160, alt: "Run #1451 frame 1160, original" },
+      { src: run1451Frame1160Output31, alt: "Run #1451 frame 1160, model output" },
+      { src: run1451Frame1160Cleaned31, alt: "Run #1451 frame 1160, after cleaning" },
+    ]}
+  >
+    Run #1451 frames 235 and 1160 - Given 31 frames of Run #1451 for 150 iterations with one restart and cleaned with clean.onnx
+  </ImageRow>
+
+  <ImageRow
+    columns={3}
+    images={[
+      { src: run1451Frame1160, alt: "Run #1451 frame 1160, original" },
+      { src: run1451Frame1160Output50, alt: "Run #1451 frame 1160, model output" },
+      { src: run1451Frame1160Cleaned50, alt: "Run #1451 frame 1160, after cleaning" },
+    ]}
+  >
+    Run #1451 frame 1160 - Given 50 frames of Run #1451 for 150 iterations with one restart and cleaned with clean.onnx
+  </ImageRow>
+
+  <ImageRow
+    columns={2}
+    images={[
+      { src: highSheddingFrame2859, alt: "HighShedding frame 2859, original" },
+      { src: highSheddingFrame2859Output, alt: "HighShedding frame 2859, background removed" },
+      { src: highSheddingFrame2930, alt: "HighShedding frame 2930, original" },
+      { src: highSheddingFrame2930Output, alt: "HighShedding frame 2930, background removed" },
+    ]}
+  >
+    HighShedding Frames 2859 &amp; 2930 - Given 30 frames, 450 iterations, Batch Size 15
+  </ImageRow>
+
+  <p>For videos with similar chord lengths and light, models can be reused.</p>
+
+  <ImageRow
+    columns={3}
+    images={[
+      { src: run1452Frame733, alt: "Run #1452 frame 733, original" },
+      { src: run1452Frame733Output, alt: "Run #1452 frame 733, model output" },
+      { src: run1452Frame733Cleaned, alt: "Run #1452 frame 733, after cleaning" },
+      { src: run1452Frame963, alt: "Run #1452 frame 963, original" },
+      { src: run1452Frame963Output, alt: "Run #1452 frame 963, model output" },
+      { src: run1452Frame963Cleaned, alt: "Run #1452 frame 963, after cleaning" },
+    ]}
+  >
+    Run #1452 frame 733 and frame 963 - Used the saved model, 30 frames of #1451
+  </ImageRow>
+
+  <ImageRow
+    columns={3}
+    images={[
+      { src: run1454Frame1707, alt: "Run #1454 frame 1707, original" },
+      { src: run1454Frame1707Output, alt: "Run #1454 frame 1707, model output" },
+      { src: run1454Frame1707Cleaned, alt: "Run #1454 frame 1707, after cleaning" },
+    ]}
+  >
+    Run #1454 frame 1707 - Used the saved model, 50 frames of #1451, cleaned with clean.onnx
+  </ImageRow>
+
+  <h2>References</h2>
+  <p>
+      Dev, S., Nautiyal, A., Lee, Y. H., &amp; Winkler, S. (2019). CloudSegNet: A deep network for
+      nychthemeron cloud image segmentation. <em>IEEE Geoscience and Remote Sensing Letters</em>, 16(12),
+      1814&ndash;1818.
+  </p>
+  <p>
+      Gatis, D. (2025). rembg (Version 2.0.66) [Computer software].
+      <a href="https://github.com/danielgatis/rembg">https://github.com/danielgatis/rembg</a>
+  </p>
+  <p>
+      Qin, X., Zhang, Z., Huang, C., Dehghan, M., Zaiane, O. R., &amp; Jagersand, M. (2020). U2-Net: Going
+      deeper with nested U-structure for salient object detection. <em>Pattern Recognition</em>, 106,
+      107404.
+  </p>
+</ProjectLayout>

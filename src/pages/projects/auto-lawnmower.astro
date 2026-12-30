@@ -1,99 +1,759 @@
 ---
+import auxiliaryFlowChart from "../../assets/auto-lawnmower/auxiliary-flow-chart.jpg";
+import batteryDepletion from "../../assets/auto-lawnmower/battery-depletion.jpg";
+import design from "../../assets/auto-lawnmower/design.jpg";
+import firstPrototype from "../../assets/auto-lawnmower/first-prototype.jpg";
+import mainFlowChart from "../../assets/auto-lawnmower/main-flow-chart.jpg";
+import navigationTimes from "../../assets/auto-lawnmower/navigation-times.jpg";
+import overview from "../../assets/auto-lawnmower/overview.jpg";
+import powerSystem from "../../assets/auto-lawnmower/power-system.jpg";
+import safetySensors from "../../assets/auto-lawnmower/safety-sensors.jpg";
+import Figure from "../../components/Figure.astro";
 import ProjectLayout from "../../layouts/ProjectLayout.astro";
 ---
 
 <ProjectLayout
-  pageTitle="Project Title | Dinith Wijeratne"
-  description="An engineering project by Dinith Wijeratne."
-  title="GardenerX Autonomous Lawnmower"
+  pageTitle="Making Lawn Care Service Accessible and Carbon-Zero: Autonomous Lawnmower with PPP-RTK GPS | Dinith Wijeratne"
+  description="A PPP-RTK localizing lawnmower with a simple feedback waypoint control loop to accurately mow lawns with no startup costs."
+  title="Making Lawn Care Service Accessible and Carbon-Zero: Autonomous Lawnmower with PPP-RTK GPS"
   intro="A PPP-RTK localizing lawnmower with a simple feedback waypoint control loop to accurately mow lawns with no startup costs."
-  details={["Dinith Wijeratne", "dinithwijeratne@gmail.com", "July 2023-December 2025"]}
-  sourceUrl="https://github.com/your-username/your-repository"
-  documentationUrl="/files/project-documentation.pdf"
+  details={["Dinith Wijeratne", "dinithwijeratne@gmail.com", "July 2023–December 2025"]}
+  sourceUrl="https://github.com/dinithwijeratne/autonomous-lawnmower"
+  documentationUrl="/projects/auto-lawnmower/docs/Making%20Lawn%20Care%20Accessible%20and%20Clean_%20Autonomous%20Lawnmower%20with%20PPP-RTK%20GPS%20System.pdf"
 >
-  <!-- Main project photo. Replace the image path and caption. -->
-  <figure>
-    <img class="hero-image" src="images/project-hero.jpg" alt="Describe the main project photograph" />
-    <figcaption>Project overview. Add a sentence explaining what is shown.</figcaption>
-  </figure>
-
+  <h2>Abstract</h2>
   <p>
-    Start with a little background. Explain why you decided to work on this
-    project and what you wanted to learn or accomplish. Keep the writing
-    personal and direct; it does not need to sound like a formal report.
+      Lawn services average $60 per mow, making regular mowing services unaffordable for many middle- and
+      lower-income families, especially the elderly and those with disabilities. Switching to electric
+      mowers reduces emissions from gas-powered lawn equipment by 5% and the 1.2 billion gallons of
+      gasoline burned by mowers annually. However, current technology has lengthy setup times and high
+      costs (GPS mowers: $1,000&ndash;$6,000), hindering its commercial use.
+  </p>
+  <p>
+      This project created a commercially viable, cost-effective, and environmentally friendly autonomous
+      lawnmower. The design centered on a single RTK-GPS using PPP-RTK, a single pivot blade, and offboard
+      geometry calculations, enabling simple algorithms with cost-effective onboard controllers. For
+      commercialization, the project featured a quick-swap battery, a two-step setup, no base station, and
+      remote management. It maintains industry standards for cutting height, range, and capabilities in
+      rugged terrain.
+  </p>
+  <p>
+      The prototype costs ~$844, and volumetric sourcing reduces the price to ~$701. The projected
+      operating cost is $7 per mow (~90% reduction). Future improvements will reduce the wheelbase for
+      enhanced safety and near-edge performance.
+  </p>
+  <p>
+      Ultimately, by bridging the gap between high-tech precision and affordability, this solution
+      transforms autonomous mowing from a luxury into a widely accessible utility. It successfully
+      delivers a carbon-zero alternative that empowers all homeowners to maintain their independence
+      without financial hardship.
   </p>
 
-  <h2>What I wanted to build</h2>
+  <h2>1. Introduction</h2>
   <p>
-    Describe the original idea and the main requirements. Mention any limits
-    that shaped the design, such as cost, size, power, available components,
-    or time.
+      For millions of older Americans, a rapidly growing lawn has transformed from a manageable physical
+      chore into a financial trap, one that corners individuals to either pay for expensive lawn care or
+      subject their pristine lawn to weeds and overgrowth, thus lowering their property value and harming
+      their home's natural ecosystem. As the U.S. population over the age of 65 surpasses 58 million,
+      increasing numbers of homeowners are forced into this dilemma, physically unable to maintain their
+      properties yet financially unable to outsource the work. According to Harvard's Joint Center for
+      Housing Studies, 12.4 million older households are now classified as "cost-burdened," spending over
+      30% of their fixed income on housing alone. For these millions, adding the $50 to $100 per visit
+      required for professional mowing is financially infeasible.
+  </p>
+  <p>
+      The crisis is equally severe for the disability community. There are over 22 million working-age
+      Americans with disabilities, a group that faces a poverty rate twice the national average. With
+      nearly half of these individuals aged 50 to 64, a vast segment of this population will increasingly
+      suffer as they age into severe mobility restrictions without the savings to adapt. As a result, some
+      of those vulnerable homeowners will attempt the dangerous work themselves, contributing to the 80,000
+      emergency room visits related to lawn mower injuries annually. For those physically unable to take
+      that risk, the alternative is equally devastating: municipal "nuisance" citations that levy heavy
+      fines as a result of improper property management, effectively criminalizing the elderly and disabled
+      for millions of lower- and middle-class Americans.
+  </p>
+  <p>
+      Furthermore, current lawn care presents serious economic barriers for even regular working
+      individuals. Professional lawn care services average $60 per visit, a price that adds up to hundreds
+      of dollars per month during the growing season. For middle- and lower-income households earning
+      under $80,000 annually, finding $240 a month to cover lawn care services is often unsustainable after
+      paying for necessities. Additionally, a national lawn care labor shortage increasingly drives wages
+      and service fees higher; with 80% of current lawn companies unable to fill positions, this is, in
+      turn, continually pricing out an entire demographic. Consequently, many busy working American
+      families are left without time and cost-effective options for maintaining their homes.
+  </p>
+  <p>
+      For those using traditional lawn care or mowing manually themselves, gas-powered lawn mowers pose a
+      serious environmental challenge. Lawnmowers in the United States consume approximately 1.2 billion
+      gallons of gasoline every year, contributing roughly 5% of the nation's air pollution. Compoundly,
+      electric mowers often cost the consumer twice, if not more, for the same performance due to the
+      immense battery packs and powerful electric motors. Transitioning to electric, autonomous lawn care
+      offers a unique opportunity: it can alleviate the financial, physical, and time strain on homeowners
+      while significantly reducing the carbon footprint of residential landscaping and human injuries
+      related to mowing.
+  </p>
+  <p>
+      Despite the theoretical benefits of robotic mowers, current commercial technology has failed to
+      achieve widespread adoption, primarily from the expensive cost of existing autonomous systems,
+      typically retailing between $1,000 and $6,000, rendering them the same as current electrical mowers
+      and meant for higher socioeconomic regions. Furthermore, these systems often rely on stationary
+      infrastructure, such as local base stations for GPS correction or extensive perimeter wiring,
+      creating high setup times and technical barriers. These factors have prevented autonomous mowing
+      technology from reaching the service market segment.
+  </p>
+  <p>
+      This project developed a commercially viable, cost-effective autonomous electric mower designed to
+      bridge this gap. The system eliminates the need for expensive local base stations by utilizing a
+      single RTK-GPS module with PPP-RTK correction data. Additionally, the system employs a cloud-based
+      hybrid system: complex geometric path-planning is pre-calculated in a cloud environment, while
+      real-time navigation and safety-critical hazard avoidance are handled by low-cost, on-board ESP32
+      controllers. These design choices prioritize affordability and ease of use without sacrificing
+      high-precision navigation.
+  </p>
+  <p>
+      The resulting prototype demonstrates the potential to reduce lawn care costs by approximately 90%,
+      with operating costs of around $7 per mow. This drastic reduction in price transforms lawn
+      maintenance from a premium service limited to the affluent into an accessible program for the masses.
+      By offering unrestricted access to affordable, clean, professional maintenance, this technology
+      promotes the widespread adoption of electric alternatives, driving the residential landscaping sector
+      toward a commercially viable, carbon-zero future.
+  </p>
+
+  <Figure
+    src={overview}
+    alt="Infographic comparing the cost and emissions of current lawn care with the GardenerX prototype"
+  >
+    <strong>Figure 1.</strong> Overview of the project.
+  </Figure>
+
+  <h2>2. Literature Review</h2>
+  <p>
+      The transition from semi-autonomous "random-bounce" mowers to systematic, high-precision robotic
+      platforms represents a critical shift in residential landscaping. This review examines the field
+      through three dimensions: localization technology, system architecture, and the socio-environmental
+      landscape.
+  </p>
+
+  <h3>2.1 The Localization Paradigm: From RTK to PPP-RTK</h3>
+  <p>
+      The gold standard for outdoor centimeter-level positioning has historically been Real-Time Kinematic
+      (RTK) GNSS. By utilizing a stationary base station to calculate atmospheric errors and broadcast
+      double-difference corrections, RTK achieves a precision of 1&ndash;3 cm. However, the academic
+      literature identifies two primary barriers to mass-market RTK adoption: infrastructure dependency
+      and operational range. An emerging but transformative alternative is Precise Point Positioning-Real-Time
+      Kinematic (PPP-RTK). Unlike traditional RTK, which relies on Observation-Space Representation (OSR)
+      from a local base, PPP-RTK utilizes State-Space Representation (SSR) corrections, including precise
+      satellite orbits, clock offsets, and phase biases, delivered via IP or L-band satellite. While
+      standard PPP suffers from a "convergence gap" of 30+ minutes, recent studies in Fast PPP-AR (Ambiguity
+      Resolution) have reduced initialization to under 30 seconds for dynamic applications. The GardenerX
+      project leverages this shift, using services like PointPerfect to achieve RTK accuracy without the
+      overhead of a local base station.
+  </p>
+
+  <h3>2.2 Control Architectures and Sensor Fusion</h3>
+  <p>
+      As positioning accuracy stabilizes, research has pivoted toward sensor fusion to handle
+      "GNSS-denied" environments (e.g., under tree canopies or near tall structures).
   </p>
   <ul>
-    <li>First design goal or requirement.</li>
-    <li>Second design goal or requirement.</li>
-    <li>Third design goal or requirement.</li>
+      <li><em>Hybrid Systems:</em> SOTA commercial models, such as the Mammotion LUBA 2, employ
+      "Tri-Fusion" (Vision + LiDAR + RTK). Vision provides the decision layer for obstacle classification,
+      while RTK and LiDAR provide spatial grounding.</li>
+      <li><em>Low-Cost Paradigms:</em> In contrast to high-end multi-sensor arrays, a subset of research
+      focuses on "Minimalist Autonomy." Recent prototypes using ESP32 or Raspberry Pi platforms demonstrate
+      that combining 9-DOF IMUs with single-frequency RTK can achieve path-tracking errors as low as
+      0.042 m, provided the environment remains relatively open.</li>
+      <li><em>Safety Protocols:</em> Traditional ultrasonic sensors are increasingly being replaced by
+      Time-of-Flight (ToF) LiDAR in research-grade prototypes. ToF sensors offer faster response times
+      (&lt;100 ms) and better reliability against non-reflective surfaces compared to acoustics.</li>
   </ul>
 
-  <h2>Design</h2>
+  <h3>2.3 Socio-Economic Barriers</h3>
   <p>
-    Give the reader an overview of how the project works. You can include a
-    system diagram, circuit, CAD model, or annotated photo here.
+      Despite the technical viability of autonomous systems, a significant "Adoption Gap" persists due to a
+      steep economic barrier. Currently, the entry price for a systematic, GPS-guided mower ranges from
+      $1,000 to $6,000. Even non-autonomous electric mowers command a "green premium," with entry-level
+      models averaging $625, nearly double the cost of an entry-level gas unit. This high initial
+      investment creates a cycle of environmental degradation: middle- and lower-income households,
+      particularly the elderly on fixed incomes, are forced to prioritize immediate affordability over
+      long-term sustainability. As a result, consumers remain tethered to traditional gas-powered mowers,
+      which average $320.
   </p>
 
-  <figure>
-    <img src="images/system-design.jpg" alt="System diagram, circuit, or design image" loading="lazy" />
-    <figcaption>System design. Briefly explain the important parts of this image.</figcaption>
-  </figure>
-
-  <h2>Building it</h2>
+  <h3>2.4 Environmental Stalemate</h3>
   <p>
-    Walk through the parts of the build that are worth showing. Explain the
-    decisions you made and why. Include details that another student or
-    engineer would find useful.
+      This financial hesitation has a direct and detrimental impact on air quality. Small gasoline engines
+      are disproportionately polluting; a standard gas mower produces approximately 90 lbs of CO2 annually
+      and accounts for 5% of all non-road air pollution in the United States. Recent research indicates
+      that operating a gas-powered mower for just one hour can emit as many carbon pollutants as driving a
+      modern car for 300 to 500 miles. By failing to provide a cost-effective path to electrification, the
+      market inadvertently encourages the continued use of high-emission machinery.
   </p>
 
-  <figure>
-    <img src="images/build-process.jpg" alt="A photograph from the project build process" loading="lazy" />
-    <figcaption>Building and assembling the first version.</figcaption>
-  </figure>
-
-  <h2>Testing and results</h2>
+  <h3>2.5 Research Gap and Contribution</h3>
   <p>
-    Show how you tested the project. Include measurements or specific results
-    when you have them, and be clear about the conditions under which you
-    tested it.
+      A critical gap exists for a commercially viable, &lt;$1,000 autonomous mower that requires zero site
+      infrastructure. Existing research focuses either on high-cost "all-in-one" consumer products or
+      complex local SLAM (Simultaneous Localization and Mapping). This project contributes to the field by
+      validating a cloud-to-edge architecture. By offloading the computationally intensive "Global Path
+      Planning" to a virtual preprocessing layer, high-precision systematic mowing is achieved on
+      minimalist hardware, bypassing the need for expensive onboard GPUs or high-speed processors.
   </p>
 
-  <div class="image-pair">
-    <figure>
-      <img src="images/test-one.jpg" alt="First project test" loading="lazy" />
-      <figcaption>First test setup.</figcaption>
-    </figure>
-    <figure>
-      <img src="images/test-two.jpg" alt="Second project test" loading="lazy" />
-      <figcaption>Another test or the final result.</figcaption>
-    </figure>
+  <h2>3. GardenerX Autonomous Lawn Mower Methodology</h2>
+
+  <h3>3.1 Mechanical Design</h3>
+  <p>
+      The Gardener utilizes a hybrid frame made of ACM panels with aluminum and carbon steel tubing to
+      balance structural integrity with traction and weight redistribution. The rear carbon steel frame
+      provides weight to the drive wheels, while the aluminum middle and front sections and ACM panels
+      reduce the front two caster wheel weight. This rear weight bias ensures maximum traction for the
+      drivetrain, which is powered by two 24V DC metal gearmotors providing 56 kg&middot;cm of torque. The
+      frame maintains a 2&ndash;3 inch ground clearance to navigate uneven terrain without bottoming out.
+      The mulching cutting system features a 3D-printed 6-inch disc equipped with four 1.5-inch
+      free-rotating razors, driven using a D3548 motor capable of 911W. The galvanized sheet metal blade
+      guard protects the assembly from debris created by the blades and driving during operation. Blade
+      height adjustment is handled by an MGN7 linear rail mechanism actuated by a 20kg servo and roller
+      chain, allowing a precise cutting range from 0.75 to 6 inches.
+  </p>
+
+  <Figure
+    src={design}
+    alt="Five labeled views of the GardenerX: top-down, frame drawing, rail system, cutting disc, and rear wheels with fans"
+  >
+    <strong>Figure 2.</strong> Overall design of the GardenerX. A) Top-down view. B) Structure of the frame. C) Rail system. E) Wheel base (only showing the rear wheels).
+  </Figure>
+
+  <h3>3.2 Electronics &amp; Power</h3>
+  <p>
+      The power architecture is split to divide 24V power from sensitive power logic. A 24V LiFePO4 battery
+      powers the drive motors and cooling fans, while a separate 2S LiPo parallel configuration supports
+      the blade motor and control electronics. All components are integrated into a custom motherboard
+      designed for serviceability and reliability. The dual ESP32 microcontrollers distribute processing
+      and communication tasks to optimize loads and compute times. To prioritize debugging and
+      repairability, the board uses JST-XH connectors and female header pins instead of permanent solder
+      joints for all sensors and microcontrollers.
+  </p>
+
+  <Figure
+    src={powerSystem}
+    alt="Three labeled photos: the motherboard, the two batteries outlined in red, and the cooling fans"
+  >
+    <strong>Figure 3.</strong> Photos showing the electrical and power system. A) Motherboard. B) Two batteries (red squares). C) Fans.
+  </Figure>
+
+  <h3>3.3 Navigation System</h3>
+  <p>
+      The ZED-F9P RTK-GPS module generates positional data and utilizes PointPerfect PPP-RTK correction
+      data for high precision. This approach provides centimeter-level accuracy via an NTRIP connection. To
+      minimize signal noise, the multiband antenna is mounted on a 3-foot elevated rod with a dedicated
+      ground plane. For heading/direction data, a BNO055 9-DOF IMU provides new measurements every 50 ms.
+      Intertwining both, the mower can follow a steady course along the waypoints.
+  </p>
+
+  <h3>3.4 Safety &amp; Sensing</h3>
+  <p>
+      The mower employs a multi-layered safety protocol. Two VL53L0X time-of-flight LiDAR sensors sample
+      the environment every 150 ms, triggering a speed reduction at 4 inches and a full stop at 2 inches.
+      Physical protection is provided by front-mounted limit switches that act as an emergency stop upon
+      contact. Additionally, temperature sensors are mounted directly to the motor casings; if thermal
+      thresholds are exceeded, the system initiates a 15-minute shutdown protocol to prevent hardware
+      failure while maintaining a GPS fix for tracking.
+  </p>
+
+  <Figure
+    src={safetySensors}
+    alt="Three labeled photos of the front sensors, a drive wheel motor, and the blade motor"
+  >
+    <strong>Figure 4.</strong> Photos showing safety and sensing components. A) LiDAR and push limit sensor. B) One of the two temperature sensors for the wheel. C) Temperature sensor for the chain.
+  </Figure>
+
+  <h3>3.5 Software Architecture</h3>
+  <p>The software uses cloud-based path processing to maximize efficiency:</p>
+  <ul>
+      <li><em>Global Path Preprocessing:</em> A perimeter recording is created through walking around the
+      lawn. Then, using Mission Planner, an array of waypoints mapping out the layout of the path can be
+      generated. This "Global Path" is then optimized for coverage and uploaded to a Firebase Realtime
+      Database.</li>
+      <li><em>On Board Execution:</em> The on-board ESP32 downloads 20 static waypoint arrays before
+      mowing that section. The local algorithm first calculates a CourseTo waypoint value through the
+      TinyGPS++ library function with a &plusmn;2&deg; heading alignment. After powering the motors to
+      reduce the CourseTo waypoint value to approx. 0, the algorithm then calculates the distance to the
+      waypoint through the haversine formula. Then, by moving the motors forward, a waypoint can be
+      considered reached when the mower enters a 3.6-inch radius. By treating the path as a static input,
+      the ESP32 preserves processing for real-time obstacle detection from sensors and pushes fresh Safe
+      Position Augmentation for Real-Time Navigation (SPARTN) messages to the receiver. To handle
+      environmental obstacles, the software monitors for stalls where speed is detected, but the location
+      remains static for over 10 seconds. In such cases, a three-stage recovery protocol incrementally
+      increases motor power from 60% to 85% before alerting the operator of failure.</li>
+  </ul>
+
+  <h3>3.6 Communication</h3>
+  <p>
+      Internal data transfer relies on a 9600 BPS serial RX/TX connection between the main and auxiliary
+      ESP32s, while sensors communicate via the I2C bus. Motor speeds are controlled by PWM signals sent
+      to the drivers and the ESC. External connectivity is maintained via HTTP GET requests to retrieve
+      batched waypoint data from Firebase and via an NTRIP client to receive SPARTN correction data from
+      the PointPerfect service. Every 5 minutes, PointPerfect requires location data, so the ESP32 forwards
+      NMEA GGA data.
+  </p>
+
+  <h3>3.7 Design Iterations</h3>
+  <p>
+      The current GardenerX configuration is the result of significant redesigns following an initial
+      prototype. The first iteration, constructed entirely of ACM panels, suffered from excessive
+      vibration, weight-related mobility issues, and a lack of professional aesthetic. The design was
+      subsequently simplified by shifting to a metal bar frame, which improved structural rigidity and led
+      to the final modular, professional-grade configuration that balances cost-effectiveness with
+      operational reliability.
+  </p>
+
+  <Figure
+    src={mainFlowChart}
+    alt="Flow chart of the main code: fetch waypoints, check safety, then drive, alongside a client that keeps the GPS corrections connected"
+  >
+    <strong>Figure 5.</strong> Illustration depicting DeltaV17B flow chart.
+  </Figure>
+
+  <Figure
+    src={auxiliaryFlowChart}
+    alt="Flow chart of the auxiliary code: one core reads the LiDAR, the other checks bumpers and controls power, fans, blade, and rail"
+  >
+    <strong>Figure 6.</strong> Illustration depicting IotaV12 flow chart.
+  </Figure>
+
+  <Figure
+    src={firstPrototype}
+    alt="Four labeled photos of the prototype, its rail and motor, a hand-drawn schematic, and the electronics"
+  >
+    <strong>Figure 7.</strong> Photos depicting the prototype. A) Overview of all systems. B) Closeup on rail and D3548 motor. C) Hand-drawn schematic. D) Processing electronics.
+  </Figure>
+
+  <h2>4. Results</h2>
+
+  <h3>4.1 Positioning Accuracy</h3>
+  <p>
+      Across 50 recorded trials, the RTK-GPS achieved a consistent time-to-fix of 5 minutes and 36 seconds
+      (&plusmn; 34 seconds). Although the PPP-RTK specifications suggest a 3&ndash;6 cm precision range, the
+      prototype demonstrated a superior precision of &plusmn;1&ndash;2 cm in field conditions. This accuracy
+      resulted in high repeatability, as the unit consistently traversed the same path markers throughout
+      four complete lawn test cycles.
+  </p>
+
+  <h3>4.2 Mowing Performance</h3>
+  <p>
+      The cutting system maintained a consistent blade speed of approximately 4000 RPM. Over the tests, the
+      blades successfully reduced grass height from 2.5 inches to 0.75 inches with minimal mechanical
+      strain. While most of the lawn had a clean cut, minor inconsistencies in grass quality were
+      observed. The navigation strategy utilized a 10% path overlap to maximize coverage, though minor
+      gaps persisted along the perimeter edges of the testing area.
+  </p>
+
+  <h3>4.3 Navigation &amp; Autonomy</h3>
+  <p>
+      The mower successfully maintained the target 3.6-inch waypoint arrival radius using the pre-processed
+      path and stayed within the &plusmn;2&deg; heading alignment threshold. The onboard sensors provided
+      an obstacle detection response time of 100 ms. The software demonstrated a 100% success rate in both
+      identifying stuck states and executing recovery protocols to overcome ground obstacles and bumps
+      exceeding one inch in height.
+  </p>
+
+  <div class="table-scroll" role="region" aria-label="Table 1. Navigation Performance Across Test Cycles" tabindex="0">
+    <table>
+      <caption><strong>Table 1.</strong> Navigation Performance Across Test Cycles</caption>
+      <thead>
+        <tr><th>Trial</th><th>Time to Cut After Fix (min)</th><th>Missed Spots</th><th>Same Location as Previous Trials?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>80</td><td>4</td><td>N/A</td></tr>
+        <tr><td>2</td><td>50</td><td>4</td><td>Yes</td></tr>
+        <tr><td>3</td><td>46</td><td>4</td><td>Yes</td></tr>
+        <tr><td>4</td><td>45</td><td>4</td><td>Yes</td></tr>
+        <tr><td><strong>Mean &plusmn; SD</strong></td><td>55.25 &plusmn; 16.64</td><td>4</td><td>-</td></tr>
+      </tbody>
+    </table>
   </div>
 
-  <h2>What I learned</h2>
+  <Figure
+    src={navigationTimes}
+    alt="Line graph of time to cut after fix, falling from 80 minutes in trial 1 to 45 minutes in trial 4"
+  >
+    <strong>Graph 1.</strong> Navigation performance times across test cycles.
+  </Figure>
+
+  <h3>4.4 Power &amp; Endurance</h3>
   <p>
-    Write about what worked, what did not, and what took longer than expected.
-    The most useful project write-ups are honest about mistakes and explain
-    how you solved them.
+      Operational testing on a 0.04-acre non-flat lawn yielded a total runtime of one hour. The LiPo
+      electronics battery depleted from 85% to 45% during a full cycle, while the 24V LiFePO4 drive
+      battery dropped from 95% to 80%. The drivetrain proved capable of navigating the maximum available
+      terrain slope of 20 degrees. However, thermal monitoring indicated that the motors reached their
+      safety temperature thresholds after 30 minutes of continuous operation, triggering the programmed
+      cooldown phase.
   </p>
 
-  <aside class="note">
-    <p><strong>A note on the design</strong></p>
-    <p>
-      Use this small callout for an important detail, limitation, or design
-      decision that you want readers to notice.
-    </p>
-  </aside>
-
-  <h2>What's next</h2>
+  <div class="table-scroll" role="region" aria-label="Table 2. Power System Performance and Operational Stops" tabindex="0">
+    <table>
+      <caption><strong>Table 2.</strong> Power System Performance and Operational Stops</caption>
+      <thead>
+        <tr><th>Trial</th><th>Starting Voltage (V)</th><th>Final Voltage (V)</th><th>Voltage Drop (V)</th><th>Battery Depletion (%)</th><th>Number of Pauses</th><th>Reason for Pauses</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>8.2</td><td>7.2</td><td>1.0</td><td>12.2%</td><td>2</td><td>DC Motor overheating</td></tr>
+        <tr><td>2</td><td>8.2</td><td>7.5</td><td>0.7</td><td>8.5%</td><td>1</td><td>DC motor overheating</td></tr>
+        <tr><td>3</td><td>8.2</td><td>7.7</td><td>0.5</td><td>6.1%</td><td>1</td><td>DC motor overheating</td></tr>
+        <tr><td>4</td><td>8.2</td><td>7.7</td><td>0.5</td><td>6.1%</td><td>1</td><td>DC motor overheating</td></tr>
+        <tr><td><strong>Mean &plusmn; SD</strong></td><td>8.2</td><td>7.53 &plusmn; 0.24</td><td>0.68 &plusmn; 0.24</td><td>8.2 &plusmn; 2.9%</td><td>1.25 &plusmn; 0.50</td><td>-</td></tr>
+      </tbody>
+    </table>
+  </div>
   <p>
-    End with what you would improve or explore in another version. You can
-    also mention what you are currently working on.
+      <em>Note: Starting battery percentage was consistently 90% (8.2V) across all trials. Voltage
+      measurements are for the 2S LiPo battery powering electronics and blade motor. The reduction in
+      stops and battery depletion from Trial 1 to subsequent trials correlates with shorter navigation
+      times (Table 1).</em>
+  </p>
+
+  <Figure
+    src={batteryDepletion}
+    alt="Line graph of battery depletion, falling from 12.2% in cycle 1 to 6.1% in cycles 3 and 4"
+  >
+    <strong>Graph 2.</strong> Battery depletion across test cycles.
+  </Figure>
+
+  <div class="table-scroll" role="region" aria-label="Table 3. GPS RTK Fix Acquisition Performance" tabindex="0">
+    <table>
+      <caption><strong>Table 3.</strong> GPS RTK Fix Acquisition Performance</caption>
+      <thead>
+        <tr><th>Trial</th><th>Time to Fix</th><th>Weather Conditions</th><th>Same Path as Previous?</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>5 min 14 sec</td><td>Clear</td><td>First (baseline)</td><td>Initial test run</td></tr>
+        <tr><td>2</td><td>5 min 20 sec</td><td>Clear</td><td>Yes</td><td>Increased navigational update rate</td></tr>
+        <tr><td>3</td><td>6 min 32 sec</td><td>Partly cloudy</td><td>Yes</td><td>Longest acquisition time</td></tr>
+        <tr><td>4</td><td>5 min 16 sec</td><td>Fair with slight clouds</td><td>Yes</td><td>-</td></tr>
+        <tr><td><strong>Mean &plusmn; SD</strong></td><td>5 min 36 sec &plusmn; 34 sec</td><td>-</td><td>-</td><td>-</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4.5 Cost Analysis</h3>
+  <p>
+      The prototype was constructed for a total cost of $844. With volumetric sourcing for 50 units, the
+      manufacturing cost is projected to decrease to $701. At an estimated operating cost of approximately
+      $7 per service, the GardenerX represents an 88% savings over traditional professional lawn care
+      services, fulfilling the goal of economic accessibility.
+  </p>
+
+  <h3>4.6 Reliability &amp; Repeatability</h3>
+  <p>
+      The system completed four full-lawn test cycles with high reliability. Only one test required manual
+      assistance due to persistent obstacle detection. Primary failure modes were limited to temporary
+      stalls, which the mower successfully self-corrected, and motor overheating. To improve performance,
+      the navigation refresh rate was increased, and the frame was reinforced with stronger L-brackets to
+      mitigate structural stress over time.
+  </p>
+
+  <h3>4.7 Challenges &amp; Resolutions</h3>
+  <p>
+      Development challenges included optimizing the power-to-weight ratio, leading to a weight reduction
+      from 20 lbs to 15 lbs. Significant vibration issues necessitated nine iterations of the blade mount
+      design to achieve stability. Further structural adjustments were made to improve component
+      concentricity and frame rigidity, ensuring the mower could withstand the vibrations of the high-RPM
+      cutting motor.
+  </p>
+
+  <h2>5. Discussion</h2>
+
+  <h3>5.1 Interpretation of Results</h3>
+  <p>
+      The GardenerX prototype successfully demonstrated the viability of a low-cost, autonomous mowing
+      solution that does not require a local base station, validating the cloud preprocessed path
+      hypothesis. The system achieved a navigational precision within the 3&ndash;6 cm range using PPP-RTK
+      correction, which, while marginally less precise than the 1&ndash;2 cm accuracy of traditional CORS
+      setups, proved sufficient for effective lawn coverage. This trade-off resulted in a significant
+      reduction in setup time and hardware complexity. Performance metrics regarding cutting height
+      (0.75 in &ndash; 6 in) and obstacle negotiation were on par with standard commercial mowers. Most
+      significantly, the cost-effectiveness hypothesis was validated: with a prototype cost of ~$844 and an
+      operational cost of approximately $7 per mow, the system offers an ~88% savings compared to the $60
+      average for professional lawn services. This drastic cost reduction confirms autonomous lawn care as
+      a potential option to bridge the affordability gap for middle- and lower-income households.
+  </p>
+
+  <h3>5.2 Technical Limitations</h3>
+
+  <h4>5.2.1 Connectivity Dependency</h4>
+  <p>
+      A primary constraint of the current prototype is its reliance on a continuous WiFi connection for
+      initialization and data transmission. While functional for residential testing, this dependency poses
+      a challenge for a commercial service model where the mower operates across diverse household network
+      environments. Reliance on client WiFi introduces variables in signal strength and security protocols,
+      potentially hindering reliability. Furthermore, transmitting mapping data via cloud-based systems
+      (Firebase) raises privacy concerns for users wary of sharing geospatial data about their property.
+  </p>
+
+  <h4>5.2.2 Geometric Constraints</h4>
+  <p>
+      The structure of the autonomous lawnmower hinders the mower's performance near the edge of lawns. The
+      wheelbase of the mower extends roughly four inches beyond the cutting width of the blades on both
+      sides. As a result, the mower cannot cut precisely to the edge of the lawn, resulting in a strip of
+      uncut grass that will likely require manual labor to clean up. Additionally, the turning radius of
+      the mower affects its maneuverability in tight spaces, requiring path-planning adjustments in order
+      to avoid the mower stalling or colliding with objects on the lawn.
+  </p>
+
+  <h4>5.2.3 Power Constraints</h4>
+  <p>
+      While the dual-battery system provided sufficient voltage for the high-torque DC motors, the current
+      capacity limits operation on larger properties. Testing indicated a voltage drop from ~85% to ~45% on
+      a standard test lawn, suggesting that the current power configuration is optimized for small-to-medium
+      residential lots. While the LiFePO4 battery can be quickly swapped during operation, the inability
+      for the LiPo to be swapped without restarting the operation presents a bottleneck for commercial
+      deployment, and opens the possibility for further improvement.
+  </p>
+
+  <h3>5.3 Proposed Solutions &amp; Future Work</h3>
+
+  <h4>5.3.1 Eliminating WiFi Dependency</h4>
+  <p>
+      To enhance security and reliability in a service-based model, future iterations will move away from
+      reliance on local Wi-Fi. The integration of L-band PointPerfect correction data will allow the mower
+      to receive GNSS corrections directly via satellite, eliminating the need for an internet connection
+      for positioning. Additionally, the software architecture will be updated to pre-load waypoints into
+      the ESP32's ROM before deployment, ensuring the mower is site-ready upon arrival. A "reserve" WiFi
+      hotspot capability, similar to direct-connect printers, will be retained as a backup interface for
+      diagnostics without requiring access to the homeowner's private network.
+  </p>
+
+  <h4>5.3.2 Improving Edge Performance</h4>
+  <p>
+      To address geometric limitations, the chassis design will be revised to reduce the wheelbase width,
+      bringing the wheels in line with or inside the blade width. The cutting deck will be redesigned to
+      allow for an increased blade radius, creating an overlap that ensures full coverage. A dedicated
+      software mode for perimeter tracing will also be implemented, specifically programmed to navigate the
+      boundaries of the lawn to clean up expected gaps before beginning the main raster pattern.
+  </p>
+
+  <h4>5.3.3 Extended Runtime Options</h4>
+  <p>
+      Power density can be significantly improved with minimal cost impact. Upgrading to two 5200 mAh LiPo
+      batteries in parallel represents a marginal cost increase (+$22) already calculated in the current
+      prototype cost since it effectively doubles the runtime, making the system viable for larger estates.
+      To further optimize energy efficiency, the cutting mechanism may be transitioned to a dual 4-inch
+      blade setup. This configuration prioritizes high RPMs and angular velocity over raw torque,
+      benefiting the physics of rotary cutting while reducing the load on the drive motors. For commercial
+      fleet operations, a quick-swap battery architecture will be standardized to allow for continuous
+      operation without downtime for charging.
+  </p>
+
+  <h4>5.3.4 Enhanced Safety Systems</h4>
+  <p>
+      While the current LiDAR and limit switches on the GardenerX proved effective for open lawns with
+      minimal obstacles, future iterations will expand the sensor coverage to enhance the spatial awareness
+      of the mower in more complex environments with increased amounts of obstacles. Object classification
+      algorithms coupled with low-resolution cameras could be used to further distinguish between stationary
+      obstacles and moving subjects, like people or pets. This addition could help to facilitate more
+      intelligent avoidance strategies. Furthermore, a mechanical fail-safe will be implemented to ensure
+      that the blades disengage upon detection of a tilt or lift, ensuring the mower meets industry safety
+      standards.
+  </p>
+
+  <h3>5.4 Comparison to Existing Solutions</h3>
+
+  <h4>5.4.1 vs. Traditional Gas Mowers</h4>
+  <p>
+      The GardenerX offers a decisive environmental advantage over traditional gas-powered equipment, which
+      produces 5% of national air pollution and 1.2 billion gallons of gasoline consumed annually.
+      Financially, the near-zero maintenance and negligible charging costs ($0.15&ndash;$0.30) of the
+      GardenerX contrast sharply with the recurring expenses of combustion engines used by gas-powered
+      mowers. However, the reduced price of the GardenerX also means a reduction in its strength; in other
+      words, the gas-powered mowers will have a stronger engine, but they are more expensive. While the
+      grass cut quality remains similar on open lawns, exhibiting predominantly clean shears with only
+      minor irregularities, the GardenerX is less effective at mulching dense debris, leaving most large
+      sticks and leaves partially fragmented.
+  </p>
+
+  <h4>5.4.2 vs. Commercial Robotic Mowers</h4>
+  <p>
+      As stated before, commercially available GPS mowers typically range from $1,000 to over $6,000 and
+      often require the installation of a dedicated RTK base station. The GardenerX prototype, at ~$844,
+      significantly lowers this barrier to entry. The PPP-RTK approach allows for a simplified two-step
+      setup process compared to the complex infrastructure installation of competitors. While current
+      commercial units may offer superior coverage for multi-acre properties, the proposed battery upgrades
+      would align the GardenerX's performance with these high-end models at a fraction of the cost.
+  </p>
+
+  <h4>5.4.3 vs. Professional Lawn Services</h4>
+  <p>
+      The most profound comparison is against human labor. With a projected service cost of $7 (or $5.36 in
+      optimized models), compared with the industry average of $60 per mow, the autonomous service
+      democratizes access to lawn care. The price point takes lawn maintenance from a luxury service to an
+      accessible commodity, helping benefit demographics that cannot mow their lawns due to physical
+      limitations and cannot afford professional help.
+  </p>
+
+  <h3>5.5 Scalability &amp; Commercialization</h3>
+
+  <h4>5.5.1 Manufacturing Considerations</h4>
+  <p>
+      Volumetric sourcing analysis suggests that producing 50 units would reduce the per-unit cost from
+      $844 to ~$701. Further reductions are achievable through supply chain simplification and a modular
+      design philosophy, which allows for rapid assembly and easy replacement of circuit boards and chassis
+      components.
+  </p>
+
+  <h4>5.5.2 Service Model Potential</h4>
+  <p>
+      The technology supports a transition from product sales to a "Robot-as-a-Service" model. A simple app
+      that allows users to schedule a mow, combined with a delivery model to drop lawn mowers on lawns,
+      creates almost instant response time. Fleet management can be centralized in the cloud, allowing a
+      single operator to remotely monitor the status, battery levels, and location of multiple mowers. This
+      remote overwatch capability minimizes labor costs and maximizes efficiency and scalability.
+  </p>
+
+  <h4>5.5.3 Market Adoption Barriers</h4>
+  <p>
+      Despite the technical viability, barriers remain regarding consumer trust in autonomous systems,
+      particularly those that operate unmonitored on private property. "Unprofessional" prototype aesthetics
+      were noted as a friction point in user feedback. Commercialization efforts must address regulatory
+      considerations, insurance liability for autonomous damage, and the cultivation of consumer confidence
+      through robust industrial design.
+  </p>
+
+  <h3>5.6 Broader Implications</h3>
+
+  <h4>5.6.1 Accessibility Impact</h4>
+  <p>
+      The primary societal contribution of this project is enabling independent living. By reducing the
+      financial burden of property maintenance, the system assists elderly and disabled individuals in
+      complying with municipal codes without financial hardship, allowing them to age in place with
+      dignity.
+  </p>
+
+  <h4>5.6.2 Environmental Impact</h4>
+  <p>
+      At scale, the widespread adoption of this technology contributes to a carbon-zero future. Beyond the
+      elimination of gas and oil consumables, the transition to electric motors significantly reduces noise
+      pollution in residential neighborhoods.
+  </p>
+
+  <h4>5.6.3 Technological Contributions</h4>
+  <p>
+      Technically, this project demonstrates the feasibility of PPP-RTK combined with decoupled path
+      planning in consumer-grade robotics, a technology previously reserved for high-end surveying. This
+      architectural combination provides a basis for further innovation in affordable precision navigation,
+      potentially influencing sectors beyond lawn care, such as last-mile delivery and agricultural
+      robotics.
+  </p>
+
+  <h2>References</h2>
+  <p>
+      Adewumi, I. O., Ilori, T. A., &amp; Adebisi, J. A. (2025). Edge AI-powered obstacle detection and
+      efficiency analysis in autonomous lawn mowers for smart agriculture. <em>London Journal of
+      Physics</em>, 2(2), 112&ndash;124.
+      <a href="https://doi.org/10.69710/ljp.v2i2.15669">https://doi.org/10.69710/ljp.v2i2.15669</a>
+  </p>
+  <p>
+      Best Utah Real Estate. (2025, September 27). Top battery lawn mowers 2025 - Tested picks for
+      power &amp; value.
+      <a href="https://bestutahrealestate.com/news/smart-home/top-battery-lawn-mowers-2025-tested-picks-for-power-value">https://bestutahrealestate.com/news/smart-home/top-battery-lawn-mowers-2025-tested-picks-for-power-value</a>
+  </p>
+  <p>
+      Briggs &amp; Stratton. (2025). Sustainability report 2025: Minimizing environmental impact through
+      electrification.
+      <a href="https://www.basco.com/content/dam/basco/na/en_us/files/SustainabilityReport2011.pdf">https://www.basco.com/content/dam/basco/na/en_us/files/SustainabilityReport2011.pdf</a>
+  </p>
+  <p>
+      DLR (German Aerospace Center). (2023). Improving performance of uncombined PPP-AR model with
+      ambiguity constraints. <em>Remote Sensing</em>, 16(23), 4537.
+      <a href="https://doi.org/10.3390/rs16234537">https://doi.org/10.3390/rs16234537</a>
+  </p>
+  <p>
+      ECHO Robotics. (2025). Robotic lawn mower market growth analysis: Size and forecast 2025-2029.
+      Technavio Industry Reports.
+  </p>
+  <p>
+      Fact Sheet: Aging in the United States. (n.d.). PRB.
+      <a href="https://www.prb.org/resources/fact-sheet-aging-in-the-united-states/">https://www.prb.org/resources/fact-sheet-aging-in-the-united-states/</a>
+  </p>
+  <p>
+      Fresh Energy. (2025, July 29). Vehicle emissions standards and the electrification of landscaping
+      equipment.
+      <a href="https://fresh-energy.org/say-goodbye-to-gas-this-summer">https://fresh-energy.org/say-goodbye-to-gas-this-summer</a>
+  </p>
+  <p>
+      Frolov, S.A. ResearchGate. (2025). Evaluation of ESP32-based navigation for small-scale autonomous
+      agricultural units [Preprint].
+      <a href="https://www.researchgate.net/publication/387761733">https://www.researchgate.net/publication/387761733</a>
+  </p>
+  <p>
+      Harris, C., Madonick, J., &amp; Hartka, T. R. (2018). Lawn mower injuries presenting to the emergency
+      department: 2005 to 2015. <em>The American journal of emergency medicine</em>, 36(9), 1565&ndash;1569.
+      <a href="https://doi.org/10.1016/j.ajem.2018.01.031">https://doi.org/10.1016/j.ajem.2018.01.031</a>
+  </p>
+  <p>
+      Hart, M. (n.d.). <em>TinyGPS++: A new, full-featured GPS library for Arduino</em> (Version 1.0.3)
+      [Source code]. GitHub.
+      <a href="https://github.com/mikalhart/TinyGPSPlus">https://github.com/mikalhart/TinyGPSPlus</a>
+  </p>
+  <p>
+      International Research Journal of Engineering and Technology (IRJET). (2025). AI-powered robotic lawn
+      mower with autonomous navigation and control using Raspberry Pi. <em>IRJET</em>, 12(09), 175&ndash;182.
+  </p>
+  <p>
+      LawnStarter. (2026, January). How much does a lawn mower cost in 2026?
+      <a href="https://www.lawnstarter.com/blog/cost/lawn-mower-price/">https://www.lawnstarter.com/blog/cost/lawn-mower-price/</a>
+  </p>
+  <p>
+      Mammotion. (2026, January 18). The real cost of lawn mowers in 2026: Average prices &amp; buying
+      tips. Mammotion Industry Insights.
+  </p>
+  <p>
+      Li, Q., Yao, W., Tu, R., Du, Y., Liu, M. MDPI. (2023). Performance assessment of Multi-GNSS PPP
+      ambiguity resolution with LEO-augmentation. <em>Remote Sensing</em>, 15(12), 2958.
+      <a href="https://doi.org/10.3390/rs15122958">https://doi.org/10.3390/rs15122958</a>
+  </p>
+  <p>
+      Molinsky, J. (2025, August 11). One in Three Older Households Is Cost Burdened. Harvard University:
+      Joint Center for Housing Studies.
+      <a href="https://www.jchs.harvard.edu/blog/one-three-older-households-cost-burdened">https://www.jchs.harvard.edu/blog/one-three-older-households-cost-burdened</a>
+  </p>
+  <p>
+      National Council on Disability | 2023 Progress Report: Toward Economic Security: The Impact of
+      Income and Asset Limits on People with Disabilities. (n.d.).
+      <a href="https://www.ncd.gov/report/2023-progress-report-toward-economic-security-the-impact-of-income-and-asset-limits-on-people-with-disabilities/">https://www.ncd.gov/report/2023-progress-report-toward-economic-security-the-impact-of-income-and-asset-limits-on-people-with-disabilities/</a>
+  </p>
+  <p>
+      Noakes, K. (n.d.). Landscape Industry Statistics. National Association of Landscape Professionals.
+      <a href="https://www.landscapeprofessionals.org/LP/LP/Media/landscape-industry-statistics.aspx">https://www.landscapeprofessionals.org/LP/LP/Media/landscape-industry-statistics.aspx</a>
+  </p>
+  <p>
+      Oborne, M. (n.d.). <em>Mission Planner</em> [Software]. ArduPilot.
+      <a href="https://ardupilot.org/planner/">https://ardupilot.org/planner/</a>
+  </p>
+  <p>
+      <em>Statistics on Disability</em>. (n.d.).
+      <a href="https://askearn.org/page/statistics-on-disability">https://askearn.org/page/statistics-on-disability</a>
+  </p>
+  <p>
+      Sunseeker. (2026). The evolution of RTK: Precision boundaries and systematic lawn coverage.
+      Technical Documentation.
+  </p>
+  <p>
+      Tersus GNSS. (2025). An effective scheme for modeling and compensating differential age errors in
+      Real-Time Kinematic positioning. <em>Remote Sensing</em>, 16(14), 2662.
+  </p>
+  <p>
+      U-blox. (2025). PointPerfect: PPP-RTK GNSS correction service for mass-market autonomy.
+      <a href="https://www.u-blox.com/en/product/pointperfect">https://www.u-blox.com/en/product/pointperfect</a>
+  </p>
+  <p>
+      U.S. Environmental Protection Agency. (2025). Greenhouse gas standards and guidelines for fossil
+      fuel-fired equipment.
+      <a href="https://www.epa.gov/stationary-sources-air-pollution/greenhouse-gas-standards-and-guidelines-fossil-fuel-fired-power">https://www.epa.gov/stationary-sources-air-pollution/greenhouse-gas-standards-and-guidelines-fossil-fuel-fired-power</a>
+  </p>
+  <p>
+      Utah Department of Environmental Quality. (2025, June 12). #NoMowDays: Trim lawnmower air
+      pollution.
+      <a href="https://deq.utah.gov/communication/news/no-mow-days-trim-grass-emissions">https://deq.utah.gov/communication/news/no-mow-days-trim-grass-emissions</a>
   </p>
 </ProjectLayout>

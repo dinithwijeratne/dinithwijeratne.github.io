@@ -27,7 +27,6 @@ Open `src/data/projects.ts` and add an entry to the `projects` list:
 {
   title: "Line Following Robot",
   shortTitle: "Line Follower",
-  tags: "Robotics · Embedded",
   category: "Robotics",
   kind: "Personal project",
   description: "One or two sentences about what you built and why.",
@@ -38,16 +37,17 @@ This is enough to show the project in the home page carousel and on the All proj
 
 | Field | Required | Where it appears |
 | --- | --- | --- |
-| `title` | Yes | Large carousel panel and All projects page |
-| `shortTitle` | Yes | Small carousel cards |
-| `tags` | Yes | Small carousel cards, under the short title |
-| `category`, `kind` | Yes | Carousel panel and All projects page |
-| `description` | Yes | Carousel panel and All projects page |
+| `title` | Yes | Carousel and All projects page |
+| `shortTitle` | Yes | All projects page, in place of a missing photo |
+| `category`, `kind` | Yes | Carousel ("Field" and "For") and All projects page |
+| `description` | Yes | Carousel and All projects page |
 | `image` | No | Cover photo (without it, the site shows the project name) |
 | `alt` | With an image | Description of the photo for screen readers |
+| `imageFit` | No | Set to `"contain"` to show a whole chart or diagram instead of cropping it |
 | `link` | No | "Explore project" link (without it, no link is shown) |
 
 The order of the list is the order on the site, and the numbers update themselves.
+Keep it sorted from most recent to oldest by end date, with ongoing projects first.
 The first entry is the one open when the home page loads.
 
 ### 2. Add a cover image (optional)
@@ -74,7 +74,7 @@ That works, but the file is not optimized, and the build does not warn you if it
 
 ### 3. Add a project page (optional)
 
-1. Copy `src/pages/projects/smart-music-player.astro`, which is currently an unfilled template, to a new file such as `src/pages/projects/line-follower.astro`.
+1. Copy `src/pages/projects/two-month-robotic-arm.astro`, a short page with photos, to a new file such as `src/pages/projects/line-follower.astro`.
    The file name becomes the address: `/projects/line-follower/`.
 2. Fill in the values at the top of the page:
 
@@ -88,8 +88,9 @@ That works, but the file is not optimized, and the build does not warn you if it
    | `sourceUrl` | "Source code" link at the bottom |
    | `documentationUrl` | "Documentation" link at the bottom |
 
-   All of them are required.
-3. Replace the template text between `<ProjectLayout ...>` and `</ProjectLayout>`.
+   All of them are required except `sourceUrl` and `documentationUrl`.
+   Leave those out if the project does not have them.
+3. Replace the text between `<ProjectLayout ...>` and `</ProjectLayout>`.
 4. Link the page from its entry in `src/data/projects.ts`:
 
    ```ts
@@ -119,6 +120,9 @@ Leave `public` out when you refer to a file:
 For `documentationUrl`, use the full path, such as `/projects/line-follower/docs/report.pdf`.
 
 These files are served exactly as they are, so shrink large photos first.
+You can also put photos in `src/assets/` and show them with `<Figure>`, which shrinks them for you.
+`src/pages/projects/two-month-robotic-arm.astro` does this.
+Add `zoom` to a `<Figure>` to open the full-size image on click, which helps with schematics.
 Avoid spaces in file names.
 
 ## Write project page content
@@ -132,9 +136,13 @@ The content is plain HTML, and the layout styles it for you.
 | List | `<ul>` or `<ol>` with `<li>` |
 | Photo with a caption | `<figure>` with `<img>` and `<figcaption>` |
 | Main photo, limited in height | `<img class="hero-image" ...>` |
+| Rows of two or three photos with one caption | `<ImageRow>`, as in `fluid-model.astro` |
 | Two photos side by side | `<div class="image-pair">` around two `<figure>` elements |
 | Highlighted note | `<aside class="note">` |
 | Code block | `<pre><code>` |
+| Smaller heading | `<h4>` |
+| Table | `<table>` inside `<div class="table-scroll">`, as in `auto-lawnmower.astro` |
+| Video | `<iframe>` inside `<div class="video-embed">`, as in `smart-music-player.astro` |
 
 Curly braces have a special meaning in `.astro` files.
 To show code that contains them, add `is:raw`, which makes Astro print the content as written:

@@ -1,0 +1,20 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+  /** Photos in reading order. They wrap to a new row after `columns`. */
+  images: { src: ImageMetadata; alt: string }[];
+  columns: 2 | 3;
+}
+
+const { images, columns } = Astro.props;
+const sizes = `(min-width: 800px) ${Math.ceil(760 / columns)}px, ${Math.ceil(95 / columns)}vw`;
+---
+
+<figure>
+  <div class:list={["grid gap-1 article:gap-2", columns === 2 ? "grid-cols-2" : "grid-cols-3"]}>
+    {images.map(({ src, alt }) => <Image src={src} alt={alt} widths={[260, 520, 780]} sizes={sizes} />)}
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>

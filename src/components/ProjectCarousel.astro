@@ -1,232 +1,216 @@
 ---
-import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
 import { projects } from "../data/projects";
 
-const sizes = "(min-width: 1622px) 1476px, 91vw";
-
-const slides = await Promise.all(
-  projects.map(async ({ title, category, kind, description, image, alt = "", link }) => {
-    const slide = { title, category, kind, description, alt, link, src: "", srcset: "" };
-    if (!image) return slide;
-    if (typeof image === "string") return { ...slide, src: image };
-    const optimized = await getImage({ src: image, widths: [640, 960, 1476, 1984], sizes });
-    return { ...slide, src: optimized.src, srcset: optimized.srcSet.attribute };
-  }),
-);
-
-export type Slide = (typeof slides)[number];
-
+const count = projects.length;
 const pad = (n: number) => String(n).padStart(2, "0");
-const first = slides[0];
+
+/** Steps from the first project, going whichever way around is shorter. Limited to 2, which is off screen. */
+const startOffset = (i: number) => Math.max(-2, i > count / 2 ? i - count : Math.min(i, 2));
+const position = (offset: number) => ["current", "near", "far"][Math.abs(offset)];
+
+/** The arrows are centered on the photo, so both use the same shape. */
+const photoShape = "aspect-[4/3] sm:aspect-video lg:aspect-[3/2] min-[1181px]:aspect-video";
+
+/** Charts are shown whole. On wide screens a very wide chart goes above the text block, and others go beside it. */
+function photoFit(image: ImageMetadata | string, fit?: "contain") {
+  if (fit !== "contain") return "object-cover";
+  const isWide = typeof image !== "string" && image.width / image.height > 2;
+  return [
+    "bg-white object-contain px-6.5 pt-3.5 pb-11.5 lg:p-7",
+    isWide ? "lg:pb-[340px]" : "lg:pl-[512px]",
+  ].join(" ");
+}
+
 const arrow =
-  "grid size-11 cursor-pointer place-items-center rounded-full border border-[#e1e4dd] bg-paper text-[20px] text-brand-dark transition duration-160 not-aria-disabled:hover:border-[#bdc8b8] not-aria-disabled:hover:bg-[#eef1eb] aria-disabled:cursor-default aria-disabled:opacity-40 sm:-mt-3.5";
+  "pointer-events-auto absolute top-1/2 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-[#d5dad0] bg-paper text-[20px] leading-none text-brand-dark shadow-[0_6px_20px_rgb(29_38_30/0.16)] transition-colors duration-160 hover:bg-brand-dark hover:text-white lg:size-13 lg:text-[22px]";
+const label = "mb-0.5 block text-[11.5px] font-bold tracking-[0.075em] text-brand uppercase";
 ---
 
 <div
   id="project-carousel"
-  data-slides={JSON.stringify(slides)}
-  class="grid justify-items-center gap-[clamp(20px,2.8vw,34px)]"
+  class="-mx-gutter overflow-x-clip [--card:84%] [--gap:12px] lg:[--card:min(1120px,78%)] lg:[--gap:24px]"
 >
-  <article
-    id="project-stage"
-    aria-live="polite"
-    aria-atomic="true"
-    class="group/stage w-full overflow-hidden rounded-xl border border-line bg-paper shadow-[0_20px_56px_rgb(29_38_30/0.09)] sm:max-w-[980px] md:max-w-[1476px]"
-  >
-    <div
-      class="relative aspect-[4/3] bg-photo-fallback after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(0deg,rgb(18_26_19/0.19),transparent_48%)] sm:aspect-[16/9.4] md:aspect-[16/9.8]"
-    >
-      <div
-        id="image-fallback"
-        hidden={Boolean(first.src)}
-        class="absolute inset-0 grid place-items-center text-[16px] tracking-[0.06em] text-white/88 uppercase"
-      >
-        {first.title}
-      </div>
-      <img
-        id="stage-image"
-        hidden={!first.src}
-        src={first.src || undefined}
-        srcset={first.srcset || undefined}
-        sizes={sizes}
-        alt={first.alt}
-        class="absolute inset-0 size-full object-cover [transition:opacity_180ms_ease,scale_500ms_ease] group-data-changing/stage:scale-[1.015] group-data-changing/stage:opacity-35"
-      />
-    </div>
-    <div class="p-[clamp(18px,2.5vw,36px)]">
-      <div
-        class="mb-3.5 flex flex-wrap items-center gap-2.5 text-[13px] font-bold tracking-[0.075em] text-brand uppercase"
-      >
-        <span id="stage-category">{first.category}</span>
-        <span aria-hidden="true" class="size-[5px] rounded-full bg-[#afa6cc]"></span>
-        <span id="stage-kind">{first.kind}</span>
-      </div>
-      <h3
-        id="stage-title"
-        class="mb-3.5 text-[clamp(1.6rem,2.7vw,2.95rem)] leading-[1.08] font-bold tracking-[-0.055em]"
-      >
-        {first.title}
-      </h3>
-      <p
-        id="stage-description"
-        class="mb-[22px] max-w-[900px] text-[clamp(0.95rem,1.15vw,1.15rem)] leading-[1.75] text-[#5e655d]"
-      >
-        {first.description}
-      </p>
-      <div
-        class="flex flex-wrap items-center justify-between gap-4 border-t border-[#eceee9] pt-[18px]"
-      >
-        <a
-          id="stage-link"
-          hidden={!first.link}
-          href={first.link}
-          class="text-[17px] font-bold text-brand-dark underline-offset-[5px] hover:underline"
-        >
-          Explore project{" "}<span aria-hidden="true">→</span>
-        </a>
-        <span id="carousel-count" class="ml-auto text-[14px] text-[#858c82] tabular-nums">
-          {pad(1)} / {pad(slides.length)}
-        </span>
-      </div>
-    </div>
-  </article>
-
   <div
-    class="grid w-full max-w-[1476px] grid-cols-2 items-center gap-x-3.5 sm:grid-cols-[auto_minmax(0,1fr)_auto]"
+    id="project-stage"
+    role="group"
+    aria-label="Projects"
+    class="relative grid cursor-pointer touch-pan-y grid-cols-[var(--card)] justify-center"
   >
-    <button
-      id="prev-project"
-      type="button"
-      aria-label="Show previous projects"
-      aria-controls="project-selector"
-      aria-disabled="true"
-      class:list={[arrow, "justify-self-end sm:justify-self-auto"]}
-    >
-      ←
-    </button>
-    <!-- The padding leaves room for the focus ring, hover lift and shadow inside the scroll container. -->
-    <div
-      id="project-selector"
-      role="group"
-      aria-label="Choose a project"
-      class="col-span-full row-start-1 -mx-2.5 -mt-3.5 grid snap-x snap-mandatory scroll-px-2.5 auto-cols-[100%] grid-flow-col gap-3.5 overflow-x-auto overscroll-x-contain scroll-smooth px-2.5 py-6 [scrollbar-width:none] motion-reduce:scroll-auto sm:col-auto sm:row-auto sm:auto-cols-[calc((100%-28px)/3)] [&::-webkit-scrollbar]:hidden"
-    >
-      {
-        projects.map(({ shortTitle, tags }, i) => (
-          <button
-            type="button"
-            aria-pressed={i === 0 ? "true" : "false"}
-            class="project-choice group relative grid cursor-pointer snap-start grid-cols-[32px_1fr_auto] content-center items-center gap-3.5 rounded-[10px] border border-[#e0e3dc] bg-white/68 p-4 text-left text-ink transition duration-180 before:absolute before:inset-y-[18px] before:-left-px before:hidden before:w-1 before:rounded-r-[4px] before:bg-brand hover:-translate-y-0.5 hover:border-[#b9c5b5] hover:bg-paper focus-visible:-translate-y-0.5 focus-visible:border-[#b9c5b5] focus-visible:bg-paper aria-pressed:border-[#aab8a5] aria-pressed:bg-paper aria-pressed:shadow-[0_7px_24px_rgb(41_56_42/0.08)] aria-pressed:before:block sm:min-h-[120px] sm:grid-cols-[1fr_auto] sm:content-start sm:items-start md:min-h-[140px] md:grid-cols-[38px_1fr_auto] md:content-normal md:px-[22px] md:py-6"
+    {
+      projects.map(({ title, category, kind, description, image, alt = "", imageFit, link }, i) => (
+        <article
+          data-position={position(startOffset(i))}
+          inert={i !== 0}
+          style={`--offset: ${startOffset(i)}`}
+          class="project-card group relative col-start-1 row-start-1 flex translate-x-[calc(var(--offset)*(100%+var(--gap)))] cursor-auto flex-col [transition:translate_550ms_cubic-bezier(0.22,0.8,0.26,1),opacity_450ms_ease,visibility_450ms] data-[position=far]:invisible data-[position=far]:opacity-0 data-[position=near]:opacity-42 motion-reduce:transition-none"
+        >
+          <div
+            class:list={[
+              photoShape,
+              "relative overflow-hidden rounded-xl bg-photo-fallback shadow-[0_20px_50px_rgb(29_38_30/0.13)] transition-[scale] duration-550 not-group-data-[position=current]:scale-95 motion-reduce:transition-none",
+            ]}
           >
-            <span class="pt-0.5 text-[14px] font-bold text-[#8b9388] sm:col-span-full md:col-auto">
-              {pad(i + 1)}
-            </span>
-            <span>
-              <strong class="mb-2 block text-[clamp(1.1rem,1.35vw,1.35rem)] leading-[1.35]">
-                {shortTitle}
-              </strong>
-              <small class="block text-[15px] leading-normal text-[#7a8178]">
-                {tags.replaceAll(" ·", "\u00a0·")}
-              </small>
-            </span>
             <span
-              aria-hidden="true"
-              class="text-[22px] text-[#9aa195] transition duration-180 group-aria-pressed:translate-x-1 group-aria-pressed:text-brand"
+              hidden={Boolean(image)}
+              class="photo-name absolute inset-0 grid place-items-center px-6 pb-8 text-center text-[16px] tracking-[0.06em] text-white/88 uppercase lg:pb-0 lg:pl-[512px]"
             >
-              →
+              {title}
             </span>
-          </button>
-        ))
-      }
+            {image &&
+              (typeof image === "string" ? (
+                <img
+                  src={image}
+                  alt={alt}
+                  loading="lazy"
+                  draggable="false"
+                  class:list={["absolute inset-0 size-full", photoFit(image, imageFit)]}
+                />
+              ) : (
+                <Image
+                  src={image}
+                  alt={alt}
+                  widths={[480, 800, 1120, 1680, 2240]}
+                  sizes="(min-width: 1436px) 1120px, (min-width: 961px) 78vw, 84vw"
+                  draggable="false"
+                  class:list={["absolute inset-0 size-full", photoFit(image, imageFit)]}
+                />
+              ))}
+          </div>
+          <div class="relative mx-3.5 -mt-9 flex flex-1 flex-col overflow-hidden rounded-xl border border-line bg-paper shadow-[0_14px_40px_rgb(20_28_21/0.24)] transition-opacity duration-300 not-group-data-[position=current]:opacity-0 motion-reduce:transition-none lg:absolute lg:bottom-11 lg:left-10 lg:m-0 lg:w-[440px]">
+            <div class="flex-1 px-5 pt-5 pb-4 lg:px-7 lg:pt-6.5 lg:pb-5.5">
+              <h3 class="mb-3 text-[clamp(1.45rem,2.1vw,2rem)] leading-[1.12] font-bold tracking-[-0.045em] text-balance">
+                {title}
+              </h3>
+              <p class="text-[15.5px] leading-[1.6] text-[#5e655d]">{description}</p>
+            </div>
+            <dl class="grid grid-cols-2 border-t border-line bg-page text-[14.5px] leading-[1.4]">
+              <div class="py-3 pr-3 pl-5 lg:pl-7">
+                <dt class={label}>Field</dt>
+                <dd>{category}</dd>
+              </div>
+              <div class="border-l border-line px-4 py-3 lg:px-5">
+                <dt class={label}>For</dt>
+                <dd>{kind}</dd>
+              </div>
+            </dl>
+            <div class="flex border-t border-line">
+              {link && (
+                <a
+                  href={link}
+                  class="flex-1 py-3.5 pl-5 font-bold text-brand-dark underline-offset-[5px] -outline-offset-4! hover:underline lg:pl-7"
+                >
+                  Explore project{" "}
+                  <span aria-hidden="true">→</span>
+                </a>
+              )}
+              <span class="ml-auto flex items-center border-l border-line px-5.5 text-[14px] text-muted tabular-nums">
+                {pad(i + 1)} / {pad(count)}
+              </span>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+    <!-- As tall as the photo and as wide as the page, so the arrows sit at the page edges. -->
+    <div class="pointer-events-none absolute inset-x-0 top-0 z-10">
+      <div class:list={[photoShape, "mx-auto w-[var(--card)]"]}></div>
+      <button
+        id="prev-project"
+        type="button"
+        aria-label="Previous project"
+        class:list={[arrow, "left-1 sm:left-[calc(var(--spacing-gutter)/2)]"]}
+      >
+        ←
+      </button>
+      <button
+        id="next-project"
+        type="button"
+        aria-label="Next project"
+        class:list={[arrow, "right-1 sm:right-[calc(var(--spacing-gutter)/2)]"]}
+      >
+        →
+      </button>
     </div>
-    <button
-      id="next-project"
-      type="button"
-      aria-label="Show more projects"
-      aria-controls="project-selector"
-      aria-disabled="false"
-      class={arrow}
-    >
-      →
-    </button>
   </div>
+
+  <div role="group" aria-label="Choose a project" class="mx-auto mt-8 flex w-[var(--card)] gap-1.5">
+    {
+      projects.map(({ title }, i) => (
+        <button
+          type="button"
+          aria-label={title}
+          aria-current={i === 0 ? "true" : undefined}
+          class="project-choice group grid h-7 flex-1 cursor-pointer items-center"
+        >
+          <span class="h-[3px] rounded-[2px] bg-[#cbd1c6] transition-colors duration-200 group-hover:bg-[#8d9a89] group-aria-[current]:h-[5px] group-aria-[current]:bg-brand-dark" />
+        </button>
+      ))
+    }
+  </div>
+  <p id="carousel-status" aria-live="polite" class="sr-only"></p>
 </div>
 
 <script>
-  import type { Slide } from "./ProjectCarousel.astro";
-
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
-  const slides: Slide[] = JSON.parse($("project-carousel").dataset.slides!);
-  const choices = document.querySelectorAll<HTMLButtonElement>(".project-choice");
   const stage = $("project-stage");
-  const image = $<HTMLImageElement>("stage-image");
-  const fallback = $("image-fallback");
-  const track = $("project-selector");
-  const prev = $("prev-project");
-  const next = $("next-project");
-  const pad = (n: number) => String(n).padStart(2, "0");
-
+  const cards = [...document.querySelectorAll<HTMLElement>(".project-card")];
+  const choices = [...document.querySelectorAll<HTMLButtonElement>(".project-choice")];
+  const count = cards.length;
   let current = 0;
-  let timer: number | undefined;
-
-  function showFallback() {
-    fallback.textContent = slides[current].title;
-    fallback.hidden = false;
-    image.hidden = true;
-  }
-
-  function render() {
-    const slide = slides[current];
-    $("stage-category").textContent = slide.category;
-    $("stage-kind").textContent = slide.kind;
-    $("stage-title").textContent = slide.title;
-    $("stage-description").textContent = slide.description;
-    $("carousel-count").textContent = `${pad(current + 1)} / ${pad(slides.length)}`;
-
-    const link = $<HTMLAnchorElement>("stage-link");
-    link.hidden = !slide.link;
-    if (slide.link) link.href = slide.link;
-
-    if (slide.src) {
-      fallback.hidden = true;
-      image.hidden = false;
-      image.alt = slide.alt;
-      image.srcset = slide.srcset;
-      image.src = slide.src;
-    } else {
-      showFallback();
-    }
-    delete stage.dataset.changing;
-  }
 
   function show(index: number) {
-    if (index === current) return;
-    current = index;
-    choices.forEach((choice, i) => choice.setAttribute("aria-pressed", String(i === current)));
-    stage.dataset.changing = "";
-    window.clearTimeout(timer);
-    timer = window.setTimeout(render, 130);
+    current = (index + count) % count;
+    cards.forEach((card, i) => {
+      const steps = (i - current + count) % count;
+      const offset = Math.max(-2, steps > count / 2 ? steps - count : Math.min(steps, 2));
+      card.style.setProperty("--offset", String(offset));
+      card.dataset.position = ["current", "near", "far"][Math.abs(offset)];
+      card.inert = i !== current;
+    });
+    choices.forEach((choice, i) => {
+      if (i === current) choice.setAttribute("aria-current", "true");
+      else choice.removeAttribute("aria-current");
+    });
+    $("carousel-status").textContent =
+      `Project ${current + 1} of ${count}: ${choices[current].getAttribute("aria-label")}`;
   }
 
-  // aria-disabled, unlike disabled, keeps keyboard focus on an arrow when it reaches the end.
-  function updateArrows() {
-    const max = track.scrollWidth - track.clientWidth;
-    prev.setAttribute("aria-disabled", String(track.scrollLeft <= 2));
-    next.setAttribute("aria-disabled", String(track.scrollLeft >= max - 2));
-  }
-
-  function scrollCards(direction: 1 | -1) {
-    track.scrollBy({ left: direction * track.clientWidth });
-  }
-
-  image.addEventListener("error", showFallback);
-  // The first image may already have failed before this script ran.
-  if (image.complete && image.naturalWidth === 0) showFallback();
-
+  $("prev-project").addEventListener("click", () => show(current - 1));
+  $("next-project").addEventListener("click", () => show(current + 1));
   choices.forEach((choice, i) => choice.addEventListener("click", () => show(i)));
-  prev.addEventListener("click", () => scrollCards(-1));
-  next.addEventListener("click", () => scrollCards(1));
-  track.addEventListener("scroll", updateArrows, { passive: true });
-  new ResizeObserver(updateArrows).observe(track);
+
+  // The neighbors are inert, so a click on one lands on the stage behind it.
+  stage.addEventListener("click", ({ target, clientX }) => {
+    if (target !== stage) return;
+    const { left, right } = cards[current].getBoundingClientRect();
+    if (clientX < left) show(current - 1);
+    else if (clientX > right) show(current + 1);
+  });
+
+  let start: Touch | undefined;
+  stage.addEventListener("touchstart", ({ touches }) => (start = touches.length === 1 ? touches[0] : undefined), {
+    passive: true,
+  });
+  stage.addEventListener("touchend", ({ changedTouches }) => {
+    if (!start) return;
+    const x = changedTouches[0].clientX - start.clientX;
+    const y = changedTouches[0].clientY - start.clientY;
+    if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.3) show(current + (x < 0 ? 1 : -1));
+    start = undefined;
+  });
+
+  // Show the project's name when its photo fails to load.
+  for (const card of cards) {
+    const image = card.querySelector("img");
+    if (!image) continue;
+    const showName = () => {
+      image.hidden = true;
+      card.querySelector<HTMLElement>(".photo-name")!.hidden = false;
+    };
+    image.addEventListener("error", showName);
+    if (image.complete && image.naturalWidth === 0) showName();
+  }
 </script>

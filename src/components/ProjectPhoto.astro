@@ -6,12 +6,12 @@ interface Props {
   project: Project;
 }
 
-const { image, alt = "", shortTitle } = Astro.props.project;
-const imageClass = "size-full object-cover";
+const { image, alt = "", imageFit, shortTitle } = Astro.props.project;
+const imageClass = ["absolute inset-0 size-full", imageFit === "contain" ? "bg-white object-contain" : "object-cover"].join(" ");
 ---
 
 <div
-  class="project-photo col-span-full mt-5 grid aspect-[16/10] place-items-center overflow-hidden rounded-[10px] bg-photo-fallback text-center text-[13px] tracking-[0.06em] text-white/88 uppercase sm:col-auto sm:mt-0 sm:ml-9"
+  class="project-photo relative col-span-full mt-5 grid aspect-[16/10] place-items-center overflow-hidden rounded-[10px] bg-photo-fallback text-center text-[13px] tracking-[0.06em] text-white/88 uppercase sm:col-auto sm:mt-0 sm:ml-9"
 >
   {
     image &&

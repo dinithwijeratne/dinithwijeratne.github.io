@@ -1,0 +1,66 @@
+---
+import pcb from "../../assets/satellite-payload/pcb.jpg";
+import limitSwitches from "../../assets/satellite-payload/schematic-limit-switches.png";
+import microcontroller from "../../assets/satellite-payload/schematic-microcontroller.png";
+import outputs from "../../assets/satellite-payload/schematic-outputs.png";
+import overview from "../../assets/satellite-payload/schematic-overview.png";
+import power from "../../assets/satellite-payload/schematic-power.png";
+import sensors from "../../assets/satellite-payload/schematic-sensors.png";
+import solarInputs from "../../assets/satellite-payload/schematic-solar-inputs.png";
+import usb from "../../assets/satellite-payload/schematic-usb.png";
+import Figure from "../../components/Figure.astro";
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+---
+
+<ProjectLayout
+  pageTitle="Compact Satellite Payload Flight Controller | Dinith Wijeratne"
+  description="International CanSat container and can payload, built around a dense 6-layer PCB."
+  title="Compact Satellite Payload Flight Controller"
+  intro="International CanSat container and can payload, built around a dense 6-layer PCB."
+  details={["Dinith Wijeratne", "dinithwijeratne@gmail.com", "November 2026–Present"]}
+>
+  <p>
+      For International CanSat, we were tasked to create a container payload that would drop a small
+      hand-sized can payload that would stabilize and collect various measurements of data on its descent
+      down. The can payload featured a dense 6-layer PCB that included various sensitive data lines.
+  </p>
+
+  <Figure src={pcb} alt="3D render of the can payload circuit board with its components placed">
+    3D render of the 6-layer can payload PCB.
+  </Figure>
+
+  <h2>Schematics</h2>
+  <p>Select a schematic to open it at full size.</p>
+
+  <Figure src={overview} alt="Top-level schematic connecting the USB, power, inputs, microcontroller and output sheets" zoom>
+    <strong>Overview.</strong> Top-level schematic, showing how the USB, power, input, microcontroller, and output sheets connect.
+  </Figure>
+
+  <Figure src={microcontroller} alt="ESP32-S3-MINI-1U schematic" zoom>
+    <strong>Microcontroller.</strong> ESP32-S3-MINI-1U microcontroller with its reset and boot buttons and I2C pull-ups.
+  </Figure>
+
+  <Figure src={sensors} alt="Schematic of the motion, pressure, magnetometer and GPS circuits" zoom>
+    <strong>Sensors.</strong> BMI323 rotation and acceleration sensor, BMP581 pressure sensor, BMM350 magnetometer, and MAX-M10S GPS.
+  </Figure>
+
+  <Figure src={power} alt="Schematic of the battery input, current sensing, buck converter, power ORing and 3.3V regulator" zoom>
+    <strong>Power.</strong> Battery input, INA228 voltage and current sensing, 5V buck converter, and battery and USB power ORing into a 3.3V regulator.
+  </Figure>
+
+  <Figure src={solarInputs} alt="Schematic of two solar panel inputs with voltage and current sensing" zoom>
+    <strong>Solar inputs.</strong> Two solar panel inputs, each with INA228 voltage and current sensing.
+  </Figure>
+
+  <Figure src={outputs} alt="Schematic of the audio beacon, motor, linear actuator, SD card and camera circuits" zoom>
+    <strong>Outputs.</strong> Audio beacon, user LED, brushless motor control, deployment linear actuator, SD card reader, and camera.
+  </Figure>
+
+  <Figure src={usb} alt="USB-C connector schematic" zoom>
+    <strong>USB.</strong> USB-C input with a fuse and ESD protection.
+  </Figure>
+
+  <Figure src={limitSwitches} alt="Schematic of six limit switch inputs" zoom>
+    <strong>Limit switches.</strong> Six limit switch inputs to the microcontroller.
+  </Figure>
+</ProjectLayout>

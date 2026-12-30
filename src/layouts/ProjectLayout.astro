@@ -10,8 +10,9 @@ interface Props {
   intro: string;
   /** Short facts shown under the introduction, separated by bars. */
   details: string[];
-  sourceUrl: string;
-  documentationUrl: string;
+  /** Links at the end of the page. Leave out what the project does not have. */
+  sourceUrl?: string;
+  documentationUrl?: string;
 }
 
 const { pageTitle, description, title, intro, details, sourceUrl, documentationUrl } = Astro.props;
@@ -32,7 +33,7 @@ const column = "mx-auto w-full max-w-[760px]";
   >
     <a href="/" class="font-bold">{site.name}</a>
     <a
-      href="/#projects"
+      href="/projects/"
       class="text-[#555] underline-offset-2 hover:text-article-ink hover:underline"
     >
       &larr; Back to projects
@@ -59,13 +60,21 @@ const column = "mx-auto w-full max-w-[760px]";
     </article>
 
     <footer class="article mt-[42px] border-t border-article-line pt-[18px]">
-      <p class="mb-[9px] text-[16px]"><strong>More about this project</strong></p>
-      <p class="mb-[9px] text-[16px]">
-        <a href={sourceUrl}>Source code</a>{` ${separator}`}<a href={documentationUrl}
-          >Documentation</a
-        >
-      </p>
-      <p class="mb-[9px] text-[16px]"><a href="/#projects">&larr; Back to projects</a></p>
+      {
+        (sourceUrl || documentationUrl) && (
+          <>
+            <p class="mb-[9px] text-[16px]">
+              <strong>More about this project</strong>
+            </p>
+            <p class="mb-[9px] text-[16px]">
+              {sourceUrl && <a href={sourceUrl}>Source code</a>}
+              {sourceUrl && documentationUrl && ` ${separator}`}
+              {documentationUrl && <a href={documentationUrl}>Documentation</a>}
+            </p>
+          </>
+        )
+      }
+      <p class="mb-[9px] text-[16px]"><a href="/projects/">&larr; Back to projects</a></p>
     </footer>
   </main>
 

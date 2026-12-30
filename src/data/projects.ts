@@ -3,20 +3,28 @@ import gardenerxCover from "../assets/gx-cover.png";
 
 export interface Project {
   title: string;
+  /** Shorter title and tags for the home page cards. */
+  shortTitle: string;
+  tags: string;
   category: string;
   kind: string;
   description: string;
-  /** An imported image is optimized at build time. A string is a path under public/. */
-  image: ImageMetadata | string;
-  alt: string;
-  link: string;
-  /** Shorter wording for the selector card. */
-  card: { title: string; tags: string };
+  /**
+   * An imported image is optimized at build time. A string is a path under public/.
+   * Without an image, the carousel shows the title instead.
+   */
+  image?: ImageMetadata | string;
+  alt?: string;
+  /** Leave out until the project has its own page. */
+  link?: string;
 }
 
+/** Every project on the site, in display order. The first three lead the home page carousel. */
 export const projects: Project[] = [
   {
     title: "GardenerX: Autonomous Lawn Care",
+    shortTitle: "GardenerX",
+    tags: "Autonomous systems · Embedded",
     category: "Autonomous systems",
     kind: "Personal project",
     description:
@@ -24,10 +32,11 @@ export const projects: Project[] = [
     image: gardenerxCover,
     alt: "GardenerX autonomous lawnmower prototype",
     link: "/projects/auto-lawnmower/",
-    card: { title: "GardenerX", tags: "Autonomous systems · Embedded" },
   },
   {
     title: "Fluid Model Simulations",
+    shortTitle: "Fluid Model Simulations",
+    tags: "Research · Machine learning",
     category: "Computational research",
     kind: "University of Memphis",
     description:
@@ -35,10 +44,11 @@ export const projects: Project[] = [
     image: "/images/fluid-model-cover.jpg",
     alt: "Fluid model simulation research",
     link: "/projects/CFD-intern/",
-    card: { title: "Fluid Model Simulations", tags: "Research · Machine learning" },
   },
   {
     title: "Smart Audio Player",
+    shortTitle: "Smart Audio Player",
+    tags: "Electronics · Personal build",
     category: "Electronics and embedded systems",
     kind: "Personal project",
     description:
@@ -46,6 +56,23 @@ export const projects: Project[] = [
     image: "/images/smart-audio-cover.jpg",
     alt: "Custom-built smart audio player",
     link: "/projects/smart-music-player/",
-    card: { title: "Smart Audio Player", tags: "Electronics · Personal build" },
+  },
+  {
+    title: "Humanoid Contact Sensing",
+    shortTitle: "Humanoid Contact Sensing",
+    tags: "Robotics · Research",
+    category: "Robotics research",
+    kind: "UAH Robotics Control Lab",
+    description:
+      "A data-collection circuit I am currently designing for a humanoid robot. It uses a Pi Zero and plunger-style limit sensors to detect contact between the harness and the ground during training.",
+  },
+  {
+    title: "Robotic Arm",
+    shortTitle: "Robotic Arm",
+    tags: "Electrical design · Team lead",
+    category: "Robotics",
+    kind: "UAH Space Hardware Club",
+    description:
+      "A robotic arm designed to perform various challenges. As Electrical Team Lead, I led the team creating its schematics and block diagram.",
   },
 ];

@@ -1,0 +1,61 @@
+---
+import { projects } from "../../data/projects";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+const column = "mx-auto max-w-[1100px]";
+const textLink =
+  "text-[17px] font-bold text-brand-dark underline-offset-[5px] hover:underline";
+---
+
+<SiteLayout
+  title="All Projects | Dinith Wijeratne"
+  description="Every engineering project by Dinith Wijeratne."
+>
+  <main
+    class="min-h-[calc(100svh-170px)] bg-[#f2f3ef] px-gutter pt-[clamp(56px,7vw,120px)] pb-[clamp(68px,8vw,132px)]"
+  >
+    <div class={column}>
+      <a href="/#projects" class:list={[textLink, "mb-7 block"]}>← Back to featured projects</a>
+    </div>
+    <h1
+      class:list={[
+        column,
+        "mb-[clamp(28px,4vw,58px)] text-[clamp(2.4rem,4.2vw,4.8rem)] leading-[1.05] font-bold tracking-[-0.055em]",
+      ]}
+    >
+      All projects
+    </h1>
+    <ol role="list" class:list={[column, "my-[1em] border-b border-[#d9ddd4]"]}>
+      {
+        projects.map((project, i) => (
+          <li class="grid grid-cols-[38px_minmax(0,1fr)] border-t border-[#d9ddd4] py-[26px] sm:grid-cols-[56px_minmax(0,1fr)] sm:py-8">
+            <span
+              aria-hidden="true"
+              class="pt-1 text-[14px] font-bold text-muted tabular-nums sm:pt-[7px]"
+            >
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <div>
+              <h2 class="mb-2 text-[clamp(1.35rem,2vw,1.8rem)] leading-tight font-bold tracking-[-0.03em]">
+                {project.title}
+              </h2>
+              <p class="mb-3 text-[15px] font-bold text-brand">
+                {project.category} · {project.kind}
+              </p>
+              <p class="max-w-[800px] text-[#5e655d]">{project.description}</p>
+              {project.link && (
+                <a
+                  href={project.link}
+                  aria-label={`Explore ${project.title}`}
+                  class:list={[textLink, "mt-3.5 inline-block"]}
+                >
+                  Explore project →
+                </a>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </main>
+</SiteLayout>

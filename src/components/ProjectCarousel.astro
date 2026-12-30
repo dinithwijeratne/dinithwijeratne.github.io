@@ -5,10 +5,12 @@ import { projects } from "../data/projects";
 const sizes = "(min-width: 1622px) 1476px, 91vw";
 
 const slides = await Promise.all(
-  projects.map(async ({ card, image, ...project }) => {
-    if (typeof image === "string") return { ...project, src: image, srcset: "" };
+  projects.map(async ({ title, category, kind, description, image, alt = "", link }) => {
+    const slide = { title, category, kind, description, alt, link, src: "", srcset: "" };
+    if (!image) return slide;
+    if (typeof image === "string") return { ...slide, src: image };
     const optimized = await getImage({ src: image, widths: [640, 960, 1476, 1984], sizes });
-    return { ...project, src: optimized.src, srcset: optimized.srcSet.attribute };
+    return { ...slide, src: optimized.src, srcset: optimized.srcSet.attribute };
   }),
 );
 
@@ -17,7 +19,7 @@ export type Slide = (typeof slides)[number];
 const pad = (n: number) => String(n).padStart(2, "0");
 const first = slides[0];
 const arrow =
-  "grid size-11 cursor-pointer place-items-center rounded-full border border-[#e1e4dd] bg-paper text-[20px] text-brand-dark transition duration-160 hover:border-[#bdc8b8] hover:bg-[#eef1eb]";
+  "grid size-11 cursor-pointer place-items-center rounded-full border border-[#e1e4dd] bg-paper text-[20px] text-brand-dark transition duration-160 not-aria-disabled:hover:border-[#bdc8b8] not-aria-disabled:hover:bg-[#eef1eb] aria-disabled:cursor-default aria-disabled:opacity-40 sm:-mt-3.5";
 ---
 
 <div
@@ -36,14 +38,15 @@ const arrow =
     >
       <div
         id="image-fallback"
-        hidden
+        hidden={Boolean(first.src)}
         class="absolute inset-0 grid place-items-center text-[16px] tracking-[0.06em] text-white/88 uppercase"
       >
         {first.title}
       </div>
       <img
         id="stage-image"
-        src={first.src}
+        hidden={!first.src}
+        src={first.src || undefined}
         srcset={first.srcset || undefined}
         sizes={sizes}
         alt={first.alt}
@@ -75,56 +78,77 @@ const arrow =
       >
         <a
           id="stage-link"
+          hidden={!first.link}
           href={first.link}
           class="text-[17px] font-bold text-brand-dark underline-offset-[5px] hover:underline"
         >
-          Explore project{" "}<span aria-hidden="true">↗</span>
+          Explore project{" "}<span aria-hidden="true">→</span>
         </a>
-        <div role="group" aria-label="Project navigation" class="flex items-center gap-2.5">
-          <span id="carousel-count" class="mr-1.5 text-[14px] text-[#858c82] tabular-nums">
-            {pad(1)} / {pad(slides.length)}
-          </span>
-          <button id="prev-project" type="button" aria-label="Previous project" class={arrow}>
-            ←
-          </button>
-          <button id="next-project" type="button" aria-label="Next project" class={arrow}>
-            →
-          </button>
-        </div>
+        <span id="carousel-count" class="ml-auto text-[14px] text-[#858c82] tabular-nums">
+          {pad(1)} / {pad(slides.length)}
+        </span>
       </div>
     </div>
   </article>
 
   <div
-    role="group"
-    aria-label="Choose a project"
-    class="grid w-full max-w-[1476px] gap-3.5 sm:grid-cols-3"
+    class="grid w-full max-w-[1476px] grid-cols-2 items-center gap-x-3.5 sm:grid-cols-[auto_minmax(0,1fr)_auto]"
   >
-    {
-      projects.map(({ card }, i) => (
-        <button
-          type="button"
-          aria-pressed={i === 0 ? "true" : "false"}
-          class="project-choice group relative grid cursor-pointer grid-cols-[32px_1fr_auto] items-center gap-3.5 rounded-[10px] border border-[#e0e3dc] bg-white/68 p-4 text-left text-ink transition duration-180 before:absolute before:inset-y-[18px] before:-left-px before:hidden before:w-1 before:rounded-r-[4px] before:bg-brand hover:-translate-y-0.5 hover:border-[#b9c5b5] hover:bg-paper focus-visible:-translate-y-0.5 focus-visible:border-[#b9c5b5] focus-visible:bg-paper aria-pressed:border-[#aab8a5] aria-pressed:bg-paper aria-pressed:shadow-[0_7px_24px_rgb(41_56_42/0.08)] aria-pressed:before:block sm:min-h-[120px] sm:grid-cols-[1fr_auto] sm:items-start md:min-h-[140px] md:grid-cols-[38px_1fr_auto] md:px-[22px] md:py-6"
-        >
-          <span class="pt-0.5 text-[14px] font-bold text-[#8b9388] sm:col-span-full md:col-auto">
-            {pad(i + 1)}
-          </span>
-          <span>
-            <strong class="mb-2 block text-[clamp(1.1rem,1.35vw,1.35rem)] leading-[1.35]">
-              {card.title}
-            </strong>
-            <small class="block text-[15px] leading-normal text-[#7a8178]">{card.tags}</small>
-          </span>
-          <span
-            aria-hidden="true"
-            class="text-[22px] text-[#9aa195] transition duration-180 group-aria-pressed:translate-x-1 group-aria-pressed:text-brand"
+    <button
+      id="prev-project"
+      type="button"
+      aria-label="Show previous projects"
+      aria-controls="project-selector"
+      aria-disabled="true"
+      class:list={[arrow, "justify-self-end sm:justify-self-auto"]}
+    >
+      ←
+    </button>
+    <!-- The padding leaves room for the focus ring, hover lift and shadow inside the scroll container. -->
+    <div
+      id="project-selector"
+      role="group"
+      aria-label="Choose a project"
+      class="col-span-full row-start-1 -mx-2.5 -mt-3.5 grid snap-x snap-mandatory scroll-px-2.5 auto-cols-[100%] grid-flow-col gap-3.5 overflow-x-auto overscroll-x-contain scroll-smooth px-2.5 py-6 [scrollbar-width:none] motion-reduce:scroll-auto sm:col-auto sm:row-auto sm:auto-cols-[calc((100%-28px)/3)] [&::-webkit-scrollbar]:hidden"
+    >
+      {
+        projects.map(({ shortTitle, tags }, i) => (
+          <button
+            type="button"
+            aria-pressed={i === 0 ? "true" : "false"}
+            class="project-choice group relative grid cursor-pointer snap-start grid-cols-[32px_1fr_auto] content-center items-center gap-3.5 rounded-[10px] border border-[#e0e3dc] bg-white/68 p-4 text-left text-ink transition duration-180 before:absolute before:inset-y-[18px] before:-left-px before:hidden before:w-1 before:rounded-r-[4px] before:bg-brand hover:-translate-y-0.5 hover:border-[#b9c5b5] hover:bg-paper focus-visible:-translate-y-0.5 focus-visible:border-[#b9c5b5] focus-visible:bg-paper aria-pressed:border-[#aab8a5] aria-pressed:bg-paper aria-pressed:shadow-[0_7px_24px_rgb(41_56_42/0.08)] aria-pressed:before:block sm:min-h-[120px] sm:grid-cols-[1fr_auto] sm:content-start sm:items-start md:min-h-[140px] md:grid-cols-[38px_1fr_auto] md:content-normal md:px-[22px] md:py-6"
           >
-            →
-          </span>
-        </button>
-      ))
-    }
+            <span class="pt-0.5 text-[14px] font-bold text-[#8b9388] sm:col-span-full md:col-auto">
+              {pad(i + 1)}
+            </span>
+            <span>
+              <strong class="mb-2 block text-[clamp(1.1rem,1.35vw,1.35rem)] leading-[1.35]">
+                {shortTitle}
+              </strong>
+              <small class="block text-[15px] leading-normal text-[#7a8178]">
+                {tags.replaceAll(" ·", "\u00a0·")}
+              </small>
+            </span>
+            <span
+              aria-hidden="true"
+              class="text-[22px] text-[#9aa195] transition duration-180 group-aria-pressed:translate-x-1 group-aria-pressed:text-brand"
+            >
+              →
+            </span>
+          </button>
+        ))
+      }
+    </div>
+    <button
+      id="next-project"
+      type="button"
+      aria-label="Show more projects"
+      aria-controls="project-selector"
+      aria-disabled="false"
+      class={arrow}
+    >
+      →
+    </button>
   </div>
 </div>
 
@@ -138,46 +162,71 @@ const arrow =
   const stage = $("project-stage");
   const image = $<HTMLImageElement>("stage-image");
   const fallback = $("image-fallback");
+  const track = $("project-selector");
+  const prev = $("prev-project");
+  const next = $("next-project");
   const pad = (n: number) => String(n).padStart(2, "0");
 
   let current = 0;
   let timer: number | undefined;
 
-  function render(slide: Slide) {
+  function showFallback() {
+    fallback.textContent = slides[current].title;
+    fallback.hidden = false;
+    image.hidden = true;
+  }
+
+  function render() {
+    const slide = slides[current];
     $("stage-category").textContent = slide.category;
     $("stage-kind").textContent = slide.kind;
     $("stage-title").textContent = slide.title;
     $("stage-description").textContent = slide.description;
-    $<HTMLAnchorElement>("stage-link").href = slide.link;
     $("carousel-count").textContent = `${pad(current + 1)} / ${pad(slides.length)}`;
-    fallback.textContent = slide.title;
-    fallback.hidden = true;
-    image.alt = slide.alt;
-    image.srcset = slide.srcset;
-    image.src = slide.src;
+
+    const link = $<HTMLAnchorElement>("stage-link");
+    link.hidden = !slide.link;
+    if (slide.link) link.href = slide.link;
+
+    if (slide.src) {
+      fallback.hidden = true;
+      image.hidden = false;
+      image.alt = slide.alt;
+      image.srcset = slide.srcset;
+      image.src = slide.src;
+    } else {
+      showFallback();
+    }
     delete stage.dataset.changing;
   }
 
   function show(index: number) {
-    const next = (index + slides.length) % slides.length;
-    if (next === current) return;
-    current = next;
-
+    if (index === current) return;
+    current = index;
     choices.forEach((choice, i) => choice.setAttribute("aria-pressed", String(i === current)));
     stage.dataset.changing = "";
     window.clearTimeout(timer);
-    timer = window.setTimeout(() => render(slides[current]), 130);
+    timer = window.setTimeout(render, 130);
   }
 
-  image.addEventListener("error", () => {
-    fallback.hidden = false;
-  });
+  // aria-disabled, unlike disabled, keeps keyboard focus on an arrow when it reaches the end.
+  function updateArrows() {
+    const max = track.scrollWidth - track.clientWidth;
+    prev.setAttribute("aria-disabled", String(track.scrollLeft <= 2));
+    next.setAttribute("aria-disabled", String(track.scrollLeft >= max - 2));
+  }
 
-  choices.forEach((choice, i) => {
-    for (const event of ["pointerenter", "focus", "click"]) {
-      choice.addEventListener(event, () => show(i));
-    }
-  });
-  $("prev-project").addEventListener("click", () => show(current - 1));
-  $("next-project").addEventListener("click", () => show(current + 1));
+  function scrollCards(direction: 1 | -1) {
+    track.scrollBy({ left: direction * track.clientWidth });
+  }
+
+  image.addEventListener("error", showFallback);
+  // The first image may already have failed before this script ran.
+  if (image.complete && image.naturalWidth === 0) showFallback();
+
+  choices.forEach((choice, i) => choice.addEventListener("click", () => show(i)));
+  prev.addEventListener("click", () => scrollCards(-1));
+  next.addEventListener("click", () => scrollCards(1));
+  track.addEventListener("scroll", updateArrows, { passive: true });
+  new ResizeObserver(updateArrows).observe(track);
 </script>

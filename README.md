@@ -16,11 +16,16 @@ npm run preview  # serve the production build
 
 ## Where things are
 
-- `src/data/projects.ts`: the projects shown in the home page carousel.
+- `src/data/projects.ts`: every project, shown in the home page carousel and on the All projects page.
 - `src/data/site.ts`: name, email, GitHub and CV links.
-- `src/pages/projects/`: one page per project.
+- `src/pages/projects/`: the All projects page and one page per project.
 - `src/styles/global.css`: colors, fonts, breakpoints and article styles.
 - `public/`: files served as they are, such as the CV and project documents.
+
+## Adding a project
+
+Add an entry to `src/data/projects.ts`.
+The image and link are optional: without an image the carousel shows the title, and without a link there is no "Explore project" link.
 
 ## Adding project images
 

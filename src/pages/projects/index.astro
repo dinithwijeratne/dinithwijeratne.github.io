@@ -1,4 +1,5 @@
 ---
+import ProjectPhoto from "../../components/ProjectPhoto.astro";
 import { projects } from "../../data/projects";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 
@@ -28,7 +29,7 @@ const textLink =
     <ol role="list" class:list={[column, "my-[1em] border-b border-[#d9ddd4]"]}>
       {
         projects.map((project, i) => (
-          <li class="grid grid-cols-[38px_minmax(0,1fr)] border-t border-[#d9ddd4] py-[26px] sm:grid-cols-[56px_minmax(0,1fr)] sm:py-8">
+          <li class="grid grid-cols-[38px_minmax(0,1fr)] border-t border-[#d9ddd4] py-[26px] sm:grid-cols-[56px_minmax(0,1fr)_clamp(220px,32%,340px)] sm:py-8">
             <span
               aria-hidden="true"
               class="pt-1 text-[14px] font-bold text-muted tabular-nums sm:pt-[7px]"
@@ -53,6 +54,7 @@ const textLink =
                 </a>
               )}
             </div>
+            <ProjectPhoto project={project} />
           </li>
         ))
       }

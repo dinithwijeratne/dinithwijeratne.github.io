@@ -25,7 +25,7 @@ npm run preview  # serve the production build
 ## Adding a project
 
 Add an entry to `src/data/projects.ts`.
-The image and link are optional: without an image the carousel shows the title, and without a link there is no "Explore project" link.
+The image and link are optional: without an image the site shows the project name, and without a link there is no "Explore project" link.
 
 ## Adding project images
 

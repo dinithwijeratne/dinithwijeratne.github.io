@@ -11,7 +11,7 @@ export interface Project {
   description: string;
   /**
    * An imported image is optimized at build time. A string is a path under public/.
-   * Without an image, the carousel shows the title instead.
+   * Without an image, the site shows the project name instead.
    */
   image?: ImageMetadata | string;
   alt?: string;

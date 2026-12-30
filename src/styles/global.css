@@ -22,6 +22,11 @@
   --color-article-muted: #777;
   --color-article-line: #e5e5e5;
 
+  /* Shown behind project photos, and on its own when a photo is missing. */
+  --background-image-photo-fallback:
+    radial-gradient(circle at 80% 20%, rgb(175 166 204 / 0.3), transparent 30%),
+    linear-gradient(135deg, #536451, #26382b 72%);
+
   --spacing-gutter: clamp(20px, 4.5vw, 88px);
 
   --default-transition-timing-function: ease;

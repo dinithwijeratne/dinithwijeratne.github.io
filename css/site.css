@@ -6,6 +6,7 @@
     --green: #4d614d;
     --green-dark: #344638;
     --line: #e2e5de;
+    --photo-fallback: radial-gradient(circle at 80% 20%, rgba(175, 166, 204, 0.3), transparent 30%), linear-gradient(135deg, #536451, #26382b 72%);
     --gutter: clamp(20px, 4.5vw, 88px);
 }
 

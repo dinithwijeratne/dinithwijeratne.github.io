@@ -37,7 +37,7 @@
    .project-list li {
        padding: 32px 0;
        display: grid;
-       grid-template-columns: 56px minmax(0, 1fr);
+       grid-template-columns: 56px minmax(0, 1fr) clamp(220px, 32%, 340px);
        border-top: 1px solid #d9ddd4;
    }
 
@@ -71,6 +71,29 @@
        color: #5e655d;
    }
 
+   .project-photo {
+       aspect-ratio: 16 / 10;
+       margin-left: 36px;
+       display: grid;
+       place-items: center;
+       overflow: hidden;
+       border-radius: 10px;
+       background: var(--photo-fallback);
+       color: rgba(255, 255, 255, 0.88);
+       font-size: 13px;
+       letter-spacing: 0.06em;
+       text-align: center;
+       text-transform: uppercase;
+   }
+
+   .project-photo img {
+       width: 100%;
+       height: 100%;
+       object-fit: cover;
+   }
+
+   .project-photo span { padding: 12px; }
+
    .project-list .read-project {
        margin-top: 14px;
        display: inline-block;
@@ -83,6 +106,11 @@
        }
 
        .project-num { padding-top: 4px; }
+
+       .project-photo {
+           margin: 20px 0 0;
+           grid-column: 1 / -1;
+       }
    }
   </style>
  </head>
@@ -117,6 +145,27 @@
        return node;
    }
 
+   // Shows the project's name on a plain panel when it has no photo or the photo fails to load.
+   function projectPhoto(project) {
+       const photo = element("div", "project-photo");
+       const showName = () => {
+           const name = element("span", "", project.shortTitle);
+           name.setAttribute("aria-hidden", "true");
+           photo.replaceChildren(name);
+       };
+       if (project.image) {
+           const img = element("img");
+           img.addEventListener("error", showName);
+           img.loading = "lazy";
+           img.alt = project.alt;
+           img.src = `../${project.image}`;
+           photo.append(img);
+       } else {
+           showName();
+       }
+       return photo;
+   }
+
    document.getElementById("project-list").append(...PROJECTS.map((project, i) => {
        const item = element("li");
        const body = element("div");
@@ -133,7 +182,7 @@
        }
        const number = element("span", "project-num", String(i + 1).padStart(2, "0"));
        number.setAttribute("aria-hidden", "true");
-       item.append(number, body);
+       item.append(number, body, projectPhoto(project));
        return item;
    }));
   </script>

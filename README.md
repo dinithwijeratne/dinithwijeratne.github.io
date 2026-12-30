@@ -22,15 +22,9 @@ npm run preview  # serve the production build
 - `src/styles/global.css`: colors, fonts, breakpoints and article styles.
 - `public/`: files served as they are, such as the CV and project documents.
 
-## Adding a project
+## Editing the site
 
-Add an entry to `src/data/projects.ts`.
-The image and link are optional: without an image the site shows the project name, and without a link there is no "Explore project" link.
-
-## Adding project images
-
-Carousel covers for the fluid model and audio player projects go in `public/images/`, using the file names in `src/data/projects.ts`.
-Images for a project page go in `public/projects/<name>/images/`, and the page refers to them as `images/<file>`.
+See [EDITING.md](EDITING.md) for how to add projects, images and pages, and how to change everything else.
 
 ## Deployment
 
